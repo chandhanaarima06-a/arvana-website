@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { CalendarCheck, CreditCard, MapPin } from 'lucide-react'
 const FunnelScene = lazy(() => import('../components/FunnelScene'))
+const StoryScene = lazy(() => import('../components/StoryScene'))
 import DemoForm from '../components/DemoForm'
 import { DemoButton, WhatsAppIcon } from '../App'
 import { CLINICS, FAQS, SERVICES, STEPS, waLink } from '../site'
@@ -100,6 +101,16 @@ export default function Home() {
         <ol className="wrap hero-path" aria-label="What we track for your clinic">
           <li>Enquiry</li><li>First reply in seconds</li><li>Booking</li><li>Show-up</li>
         </ol>
+      </section>
+
+      <section className="section section-story">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>From missed enquiries to a full chair</h2>
+            <p>A 30-second animated story of one clinic's evening, before and after Arvana.</p>
+          </div>
+          <Suspense fallback={<div className="story-stage story-loading" />}><StoryScene /></Suspense>
+        </div>
       </section>
 
       <section className="section" id="funnel">

@@ -27,3 +27,8 @@ The domain is hosted on Vercel. Pushing to the `main` branch on GitHub updates t
 ```bash
 node src/lib/validate.check.ts
 ```
+
+## CI/CD
+- **CI (GitHub Actions, free):** `.github/workflows/ci.yml` runs on every push and pull request. It checks form validation, type-checks, builds, and confirms every page was built. See the **Actions** tab on GitHub.
+- **CD (Vercel):** every pushed branch gets a preview link; pushing to `main` updates arvanahq.com.
+- Safe routine: make changes on a branch → push → check the preview and the green CI tick → merge into `main`.

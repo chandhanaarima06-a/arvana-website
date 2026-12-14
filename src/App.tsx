@@ -109,11 +109,11 @@ function DemoModal({ page }: { page: string }) {
   useEffect(() => {
     const open = () => { setKey(k => k + 1); ref.current?.showModal(); sessionStorage.setItem('arvana-popup-seen', '1') }
     addEventListener(DEMO_EVENT, open)
-    // Offer the demo once per visit, after the visitor has had time to read. Not on legal pages or the demo page itself.
+    // Offer the demo once per visit, only after three minutes on the page. Not on legal pages or the demo page itself.
     const quiet = ['privacy-policy', 'cookie-policy', 'book-demo'].includes(page)
     const timer = quiet || sessionStorage.getItem('arvana-popup-seen') || sessionStorage.getItem('arvana-demo-sent')
       ? 0
-      : setTimeout(() => { if (!document.querySelector('dialog[open]')) open() }, 25000)
+      : setTimeout(() => { if (!document.querySelector('dialog[open]')) open() }, 3 * 60 * 1000)
     return () => { removeEventListener(DEMO_EVENT, open); clearTimeout(timer) }
   }, [page])
 

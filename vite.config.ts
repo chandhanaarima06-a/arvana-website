@@ -6,5 +6,6 @@ const pages = ['index.html', 'book-demo', 'services/website-seo-ai-search', 'ser
 
 export default defineConfig({
   plugins: [react()],
-  build: { rollupOptions: { input: Object.fromEntries(pages.map(p => [p, p.endsWith('.html') ? p : `${p}/index.html`])) } },
+  // three.js alone is ~510 kB; it loads separately, after the page text.
+  build: { chunkSizeWarningLimit: 600, rollupOptions: { input: Object.fromEntries(pages.map(p => [p, p.endsWith('.html') ? p : `${p}/index.html`])) } },
 })

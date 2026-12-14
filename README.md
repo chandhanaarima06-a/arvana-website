@@ -1,75 +1,29 @@
-# React + TypeScript + Vite
+# Arvana website (arvanahq.com)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Website for Arvana: AI automation and marketing for hair, dental and skin clinics. React + TypeScript + Vite, with a Three.js 3D funnel.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## Run it on your computer
+```bash
+npm install
+npm run dev
 ```
+Open http://localhost:5173.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Where things are
+- **All text, services, FAQs and contact details:** `src/site.ts`. Most wording changes happen here.
+- **Privacy and cookie policies:** `src/pages/Legal.tsx`
+- **Demo form:** `src/components/DemoForm.tsx` (sends to FormSubmit, which emails arvanahq@gmail.com)
+- **3D funnel:** `src/components/FunnelScene.tsx`
+- **Look and colours:** `src/styles.css` (colour variables at the top)
+- **Pages:** each page has its own `index.html` (home, `services/*`, `faq`, `privacy-policy`, `cookie-policy`, `book-demo`). If you add a page, also add it to `vite.config.ts` and `public/sitemap.xml`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Demo form emails
+The form posts to `https://formsubmit.co/ajax/arvanahq@gmail.com`. The **first** submission from the live site sends an activation email to arvanahq@gmail.com: open it and click **Activate**. Every later submission then arrives as an email.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Publishing
+The domain is hosted on Vercel. Pushing to the `main` branch on GitHub updates the live site (if the Vercel project is linked to this repo). Build command: `npm run build`, output folder: `dist`.
 
+## Check form validation
+```bash
+node src/lib/validate.check.ts
 ```

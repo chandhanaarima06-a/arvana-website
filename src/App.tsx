@@ -1,44 +1,193 @@
-import { useState } from 'react';
-import './App.css';
-import { Navbar } from '@/components/layout/Navbar';
-import { Hero } from '@/components/hero/Hero';
-import { BusinessProblems } from '@/components/sections/CredibilityStrip';
-import { Solutions } from '@/components/sections/Solutions';
-import { IndustrySolutions } from '@/components/sections/IndustrySolutions';
-import { HowItWorks } from '@/components/sections/HowItWorks';
-import { WhyArvana } from '@/components/sections/WhyArvana';
-import { FAQ } from '@/components/sections/FAQ';
-import { CTASection } from '@/components/sections/CTASection';
-import { Footer } from '@/components/layout/Footer';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { Menu, X } from 'lucide-react'
+import DemoForm from './components/DemoForm'
+import { CONTACT, SERVICES, waLink } from './site'
+import Home from './pages/Home'
+import ServicePage from './pages/Service'
+import Faq from './pages/Faq'
+import { CookiePolicy, PrivacyPolicy } from './pages/Legal'
 
-export default function App() {
-  const [showFaq, setShowFaq] = useState(false);
+export const COOKIE_KEY = 'arvana-cookies'
+const DEMO_EVENT = 'arvana:demo'
+export const openDemo = () => dispatchEvent(new Event(DEMO_EVENT))
 
+/** A link to the demo page that opens the demo popup instead, unless the visitor opens it in a new tab. */
+export function DemoButton({ children = 'Book a free demo', className = 'btn btn-primary' }: { children?: ReactNode; className?: string }) {
+  const click = (e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return
+    e.preventDefault()
+    openDemo()
+  }
+  return <a href="/book-demo/" className={className} onClick={click}>{children}</a>
+}
+
+export const WhatsAppIcon = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" /></svg>
+)
+export const InstagramIcon = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+)
+
+const Logo = () => <a href="/" className="logo" aria-label="Arvana home">arvana<span className="logo-dot" /></a>
+
+const NAV = [
+  ...SERVICES.map(s => ({ href: `/services/${s.page}/`, label: s.short })),
+  { href: '/faq/', label: 'FAQs' },
+]
+
+function Header({ page }: { page: string }) {
+  const [open, setOpen] = useState(false)
   return (
-    <div className="min-h-screen bg-arvana-black text-white">
-      <Navbar />
-      <Hero />
-      <BusinessProblems />
-      <Solutions />
-      <IndustrySolutions />
-      <HowItWorks />
-      <WhyArvana />
-      <FAQ />
-      <CTASection onViewFaqs={() => setShowFaq(true)} />
-      {showFaq && <FAQ />}
-      <Footer />
+    <>
+      <div className="topbar">
+        <p>Free demo for hair, dental and skin clinics: watch our WhatsApp agent reply to and book an enquiry.</p>
+        <DemoButton className="topbar-link">Book a free demo</DemoButton>
+      </div>
+      <header className="header">
+        <div className="wrap header-inner">
+          <Logo />
+          <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Main">
+            {NAV.map(n => <a key={n.href} href={n.href} aria-current={n.href.includes(`/${page}/`) ? 'page' : undefined}>{n.label}</a>)}
+            <a href={CONTACT.instagram} target="_blank" rel="noopener" className="nav-insta"><InstagramIcon /> {CONTACT.instagramHandle}</a>
+          </nav>
+          <div className="header-cta">
+            <DemoButton className="btn btn-primary btn-sm">Book a free demo</DemoButton>
+            <button className="menu-btn" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(o => !o)}>
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </div>
+      </header>
+    </>
+  )
+}
 
-      {/* Floating WhatsApp Call Button */}
-      <a
-        href="https://wa.me/917708431829?text=Hi%20ARVANA%2C%20I%20am%20interested%20in%20your%20AI%20automation%20services.%20Can%20you%20share%20more%20information%3F"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-lg bg-arvana-charcoal flex items-center justify-center border border-white/10 text-arvana-lime hover:bg-white/5 hover:text-white transition-colors"
-      >
-        <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2.5v-10H13v2.5h-2.5V12h2.5v-2.5c0-2.8 1.6-4.8 4-4.8s4 2 4 4.8v3.5H14v2.5h2.5v10H13zM12 7c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5z" />
-        </svg>
-      </a>
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="wrap footer-cta">
+        <h2>Ready to stop losing enquiries?</h2>
+        <div className="form-actions">
+          <DemoButton />
+          <a className="btn btn-wa" href={waLink()} target="_blank" rel="noopener"><WhatsAppIcon /> Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div className="wrap footer-grid">
+        <div>
+          <Logo />
+          <p>AI automation and marketing for hair, dental and skin clinics in India. From first enquiry to booked patient.</p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          {SERVICES.map(s => <a key={s.page} href={`/services/${s.page}/`}>{s.name}</a>)}
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href={waLink()} target="_blank" rel="noopener">WhatsApp {CONTACT.phoneDisplay}</a>
+          <a href={`tel:+${CONTACT.phoneIntl}`}>Call {CONTACT.phoneDisplay}</a>
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <a href={CONTACT.instagram} target="_blank" rel="noopener">Instagram {CONTACT.instagramHandle}</a>
+        </div>
+        <div>
+          <h3>Help</h3>
+          <a href="/faq/">FAQs</a>
+          <a href="/book-demo/">Book a free demo</a>
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/cookie-policy/">Cookie Policy</a>
+          <a href="/cookie-policy/#settings">Cookie settings</a>
+        </div>
+      </div>
+      <p className="wrap footer-base">© {new Date().getFullYear()} Arvana. All rights reserved.</p>
+    </footer>
+  )
+}
+
+function DemoModal({ page }: { page: string }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const [key, setKey] = useState(0)
+
+  useEffect(() => {
+    const open = () => { setKey(k => k + 1); ref.current?.showModal(); sessionStorage.setItem('arvana-popup-seen', '1') }
+    addEventListener(DEMO_EVENT, open)
+    // Offer the demo once per visit, after the visitor has had time to read. Not on legal pages or the demo page itself.
+    const quiet = ['privacy-policy', 'cookie-policy', 'book-demo'].includes(page)
+    const timer = quiet || sessionStorage.getItem('arvana-popup-seen') || sessionStorage.getItem('arvana-demo-sent')
+      ? 0
+      : setTimeout(() => { if (!document.querySelector('dialog[open]')) open() }, 25000)
+    return () => { removeEventListener(DEMO_EVENT, open); clearTimeout(timer) }
+  }, [page])
+
+  const close = () => ref.current?.close()
+  return (
+    <dialog ref={ref} className="modal" aria-labelledby="demo-title" onClick={e => { if (e.target === ref.current) close() }}>
+      <div className="modal-body">
+        <button className="modal-close" onClick={close} aria-label="Close"><X size={22} /></button>
+        <h2 id="demo-title">Book a free demo</h2>
+        <p className="modal-lead">Two short steps. We'll message you on WhatsApp to fix a time that suits your clinic.</p>
+        <DemoForm key={key} onDone={close} />
+      </div>
+    </dialog>
+  )
+}
+
+function CookieBanner() {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    setShow(!localStorage.getItem(COOKIE_KEY))
+    const hide = () => setShow(false)
+    addEventListener('arvana:cookies', hide)
+    return () => removeEventListener('arvana:cookies', hide)
+  }, [])
+  if (!show) return null
+  const choose = (analytics: boolean) => {
+    localStorage.setItem(COOKIE_KEY, JSON.stringify({ analytics, savedAt: new Date().toISOString() }))
+    setShow(false)
+  }
+  return (
+    <div className="cookie-banner" role="region" aria-label="Cookie choices">
+      <p>We only store what the site needs to work, like this choice. We don't use tracking or ad cookies today. <a href="/cookie-policy/">Read the Cookie Policy</a></p>
+      <div className="cookie-actions">
+        <a href="/cookie-policy/#settings" className="btn btn-ghost btn-sm">Cookie settings</a>
+        <button className="btn btn-ghost btn-sm" onClick={() => choose(false)}>Essential only</button>
+        <button className="btn btn-primary btn-sm" onClick={() => choose(true)}>Accept all</button>
+      </div>
     </div>
-  );
+  )
+}
+
+function BookDemo() {
+  return (
+    <main className="wrap page-narrow">
+      <h1 className="page-title">Book a free demo</h1>
+      <p className="page-intro">Tell us about your clinic in two short steps. We'll message you on WhatsApp to fix a time, then show you the WhatsApp agent answering and booking an enquiry, and where your clinic is losing patients today.</p>
+      <div className="panel"><DemoForm /></div>
+      <p className="muted">Prefer to talk now? <a href={waLink()} target="_blank" rel="noopener">Message us on WhatsApp</a> or call <a href={`tel:+${CONTACT.phoneIntl}`}>{CONTACT.phoneDisplay}</a>.</p>
+    </main>
+  )
+}
+
+export default function App({ page }: { page: string }) {
+  const service = SERVICES.find(s => s.page === page)
+  const body =
+    page === 'home' ? <Home /> :
+    service ? <ServicePage service={service} /> :
+    page === 'faq' ? <Faq /> :
+    page === 'privacy-policy' ? <PrivacyPolicy /> :
+    page === 'cookie-policy' ? <CookiePolicy /> :
+    <BookDemo />
+  return (
+    <>
+      <a className="skip" href="#content">Skip to content</a>
+      <Header page={page} />
+      <div id="content">{body}</div>
+      <Footer />
+      <a className="wa-float" href={waLink()} target="_blank" rel="noopener" aria-label="Chat with Arvana on WhatsApp"><WhatsAppIcon /></a>
+      <div className="mobile-bar">
+        <a className="btn btn-wa" href={waLink()} target="_blank" rel="noopener"><WhatsAppIcon /> WhatsApp</a>
+        <DemoButton>Book free demo</DemoButton>
+      </div>
+      <DemoModal page={page} />
+      <CookieBanner />
+    </>
+  )
 }

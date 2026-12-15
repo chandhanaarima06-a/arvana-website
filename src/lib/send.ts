@@ -25,11 +25,11 @@ async function deliver(u: Unsent, waits: number[]): Promise<void> {
 
 export const sendLead = (url: string, body: Record<string, string>, waits = [3000, 10000]) => deliver({ url, body, at: Date.now(), tries: 0 }, waits)
 
-/** Runs once per page load. Waits two minutes after the first try, so it doesn't double up with one still on its way. */
+/** Runs once per page load. Waits ten minutes after the first try, so it doesn't double up with one still on its way. */
 export function resendUnsent() {
   const u = load()
   if (!u) return
   const age = Date.now() - u.at
   if (u.tries >= MAX_TRIES || age > 7 * 864e5) return save(null)
-  if (age > 120_000) return deliver(u, []).catch(() => {})
+  if (age > 600_000) return deliver(u, []).catch(() => {})
 }

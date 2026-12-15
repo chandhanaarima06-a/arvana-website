@@ -21,7 +21,7 @@ assert.equal(JSON.parse(store.get(KEY)!).body.Name, 'Asha') // kept for the next
 answer({ success: 'true' })
 await resendUnsent()
 assert.equal(calls, 0) // too soon
-store.set(KEY, JSON.stringify({ ...JSON.parse(store.get(KEY)!), at: Date.now() - 180_000 }))
+store.set(KEY, JSON.stringify({ ...JSON.parse(store.get(KEY)!), at: Date.now() - 700_000 }))
 await resendUnsent()
 assert.equal(calls, 1)
 assert.equal(store.has(KEY), false)

@@ -286,7 +286,6 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .check input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--red); }
 .consent .help { margin-top: .3rem; }
 .honey { position: absolute; left: -9999px; width: 1px; height: 1px; }
-.form-error { background: #fdecea; color: #8c1d18; padding: .8rem 1rem; border-radius: var(--r-md); font-size: .95rem; }
 .demo-form .form-actions { justify-content: flex-end; margin-top: .6rem; }
 .demo-form .btn-ghost { color: var(--ink); }
 .form-done h3 { font-size: 1.5rem; }

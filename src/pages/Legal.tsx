@@ -28,7 +28,7 @@ export function PrivacyPolicy() {
         <li><b>Demo form:</b> your name, clinic name, clinic type, city, WhatsApp number, email, the services you're interested in and any message you write.</li>
         <li><b>When you message us:</b> your WhatsApp number or email, your name as shown in the app, and what you write to us.</li>
         <li><b>Basic technical data:</b> when you visit, our hosting provider automatically records standard information such as your IP address, browser type and the pages requested, to deliver the site and keep it secure.</li>
-        <li><b>Your choices on this site:</b> your cookie choice and whether you've seen the demo popup, stored in your own browser. See the <a href="/cookie-policy/">Cookie Policy</a>.</li>
+        <li><b>Your choices on this site:</b> your cookie choice and whether you've seen the demo popup, stored in your own browser. A demo request is also kept there until it has been delivered to us. See the <a href="/cookie-policy/">Cookie Policy</a>.</li>
       </ul>
       <p>We don't ask for health or medical information on this website. Please don't send patient details through the demo form.</p>
 
@@ -96,7 +96,7 @@ function CookieSettings() {
     <div className="panel cookie-settings" id="settings">
       <h2>Cookie settings</h2>
       <div className="setting">
-        <div><b>Essential</b><p>Remembers your cookie choice and whether you've seen the demo popup. The site needs these to work, so they're always on.</p></div>
+        <div><b>Essential</b><p>Remembers your cookie choice, whether you've seen the demo popup, and a demo request that is still being sent. The site needs these to work, so they're always on.</p></div>
         <span className="pill">Always on</span>
       </div>
       <div className="setting">
@@ -122,6 +122,7 @@ export function CookiePolicy() {
       <ul>
         <li><b>Your cookie choice</b> (in your browser's local storage), so we don't ask you again on every page.</li>
         <li><b>Whether you've seen the demo popup or sent the form</b> (in session storage, cleared when you close the tab), so the popup doesn't keep appearing.</li>
+        <li><b>A demo request that hasn't reached us yet</b> (in local storage), so it can be sent again if the connection fails. It's removed once it's delivered, and after 7 days at the latest on your next visit.</li>
       </ul>
       <p>We don't use advertising or tracking cookies on this website today.</p>
 

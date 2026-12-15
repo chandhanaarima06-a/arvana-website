@@ -1,20 +1,22 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react'
 import { CLINIC_TYPES, CONTACT, NEEDS, waLink } from '../site'
 import { STEP1, indianMobile, validate, type Errors, type Lead } from '../lib/validate'
+import { sendLead } from '../lib/send'
 
 // FormSubmit forwards each submission to the inbox below. The first submission triggers a one-time activation email.
 const ENDPOINT = `https://formsubmit.co/ajax/${CONTACT.email}`
 
 const EMPTY: Lead = { clinic: '', clinicType: '', city: '', needs: [], name: '', whatsapp: '', email: '', message: '', consent: false }
 
-type Status = { kind: 'idle' | 'sending' | 'sent' | 'error'; text?: string }
+type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 export default function DemoForm({ onDone }: { onDone?: () => void }) {
   const id = useId()
   const [lead, setLead] = useState<Lead>(EMPTY)
   const [step, setStep] = useState<1 | 2>(1)
   const [errors, setErrors] = useState<Errors>({})
-  const [status, setStatus] = useState<Status>({ kind: 'idle' })
+  const [status, setStatus] = useState<Status>('idle')
+  const [details, setDetails] = useState<Record<string, string>>({})
   const [honey, setHoney] = useState('')
 
   const set = <K extends keyof Lead>(key: K, value: Lead[K]) => {
@@ -36,7 +38,7 @@ export default function DemoForm({ onDone }: { onDone?: () => void }) {
     setStep(2)
   }
 
-  const submit = async (e: FormEvent) => {
+  const submit = (e: FormEvent) => {
     e.preventDefault()
     if (step === 1) return next()
     const errs = validate(lead)
@@ -45,43 +47,41 @@ export default function DemoForm({ onDone }: { onDone?: () => void }) {
       if (STEP1.some(k => errs[k])) setStep(1)
       return focusFirstError(errs)
     }
-    if (honey) return setStatus({ kind: 'sent' }) // bots fill the hidden field; pretend success and send nothing
-    setStatus({ kind: 'sending' })
-    try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `New demo request: ${lead.clinic} (${lead.city})`,
-          _template: 'table',
-          _replyto: lead.email.trim(),
-          Name: lead.name.trim(),
-          Clinic: lead.clinic.trim(),
-          'Clinic type': lead.clinicType,
-          City: lead.city.trim(),
-          WhatsApp: `+91 ${indianMobile(lead.whatsapp)}`,
-          Email: lead.email.trim(),
-          'Interested in': lead.needs.join(', '),
-          Message: lead.message.trim() || '-',
-          Page: location.pathname,
-        }),
-      })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || `The form service answered with error ${res.status}.`)
-      setStatus({ kind: 'sent' })
-      sessionStorage.setItem('arvana-demo-sent', '1')
-    } catch (err) {
-      setStatus({ kind: 'error', text: err instanceof Error ? err.message : 'Your request could not be sent.' })
+    if (honey) return setStatus('sent') // bots fill the hidden field; pretend success and send nothing
+    const details = {
+      Name: lead.name.trim(),
+      Clinic: lead.clinic.trim(),
+      'Clinic type': lead.clinicType,
+      City: lead.city.trim(),
+      WhatsApp: `+91 ${indianMobile(lead.whatsapp)}`,
+      Email: lead.email.trim(),
+      'Interested in': lead.needs.join(', '),
+      Message: lead.message.trim() || '-',
     }
+    setDetails(details)
+    setStatus('sending')
+    sessionStorage.setItem('arvana-demo-sent', '1')
+    sendLead(ENDPOINT, {
+      _subject: `New demo request: ${details.Clinic} (${details.City})`,
+      _template: 'table',
+      _replyto: details.Email,
+      ...details,
+      Page: location.pathname,
+      'Requested at': new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }), // the same time twice means a repeat of one request
+    }).then(() => setStatus('sent'), () => setStatus('error'))
   }
 
-  if (status.kind === 'sent') {
+  if (status !== 'idle') {
+    const first = lead.name.trim().split(' ')[0]
+    const text = Object.entries(details).filter(([, v]) => v && v !== '-').map(([k, v]) => `${k}: ${v}`).join('\n')
     return (
       <div className="form-done" role="status">
-        <h3>Thanks{lead.name ? `, ${lead.name.trim().split(' ')[0]}` : ''}. Your demo request is in.</h3>
-        <p>We'll message you on WhatsApp to fix a time. If you'd rather not wait, start the chat now.</p>
+        <h3>Thanks{first ? `, ${first}` : ''}. {status === 'sent' ? 'Your demo request is in.' : status === 'sending' ? "You're all done here." : 'One more tap, please.'}</h3>
+        <p>{status === 'error'
+          ? "Our email service isn't answering right now, so we haven't received your request yet. Send it on WhatsApp instead: your details are already filled in."
+          : `${status === 'sending' ? 'Your request is on its way to us, so you can carry on browsing. ' : ''}We'll message you on WhatsApp to fix a time. If you'd rather not wait, start the chat now.`}</p>
         <div className="form-actions">
-          <a className="btn btn-wa" href={waLink(`Hi Arvana, I just requested a demo for ${lead.clinic || 'my clinic'}.`)} target="_blank" rel="noopener">Continue on WhatsApp</a>
+          <a className="btn btn-wa" href={waLink(`Hi Arvana, I'd like a free demo.\n${text}`)} target="_blank" rel="noopener">{status === 'error' ? 'Send on WhatsApp' : 'Continue on WhatsApp'}</a>
           {onDone && <button type="button" className="btn btn-ghost" onClick={onDone}>Close</button>}
         </div>
       </div>
@@ -152,16 +152,10 @@ export default function DemoForm({ onDone }: { onDone?: () => void }) {
         </div>
       )}
 
-      {status.kind === 'error' && (
-        <p className="form-error" role="alert">
-          {status.text} Please try again, or <a href={waLink()} target="_blank" rel="noopener">book on WhatsApp</a> instead.
-        </p>
-      )}
-
       <div className="form-actions">
         {step === 2 && <button type="button" className="btn btn-ghost" onClick={() => setStep(1)}>Back</button>}
-        <button type="submit" className="btn btn-primary" disabled={status.kind === 'sending'}>
-          {step === 1 ? 'Next: your details' : status.kind === 'sending' ? 'Sending…' : 'Book my free demo'}
+        <button type="submit" className="btn btn-primary">
+          {step === 1 ? 'Next: your details' : 'Book my free demo'}
         </button>
       </div>
     </form>

@@ -17,7 +17,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Check form validation
-        run: node src/lib/validate.check.ts
+        run: node src/lib/validate.check.ts && node src/lib/send.check.ts
       - name: Type-check and build
         run: npm run build
       - name: Check every page was built

@@ -13,7 +13,7 @@ Open http://localhost:5173.
 - **All text, services, FAQs and contact details:** `src/site.ts`. Most wording changes happen here.
 - **Clinic playbooks:** text in `CLINICS` in `src/site.ts`, layout in `src/pages/Playbook.tsx`
 - **Privacy, cookie, pricing and terms pages:** `src/pages/Legal.tsx`
-- **Demo form:** `src/components/DemoForm.tsx` (sends to FormSubmit, which emails arvanahq@gmail.com)
+- **Demo form:** `src/components/DemoForm.tsx`; `src/lib/send.ts` sends it in the background through FormSubmit, which emails arvanahq@gmail.com
 - **Sample screens on each service page:** `src/components/Samples.tsx`
 - **Videos:** `public/media/` (free Pexels stock clips 6755017, 6755025, 6755008, 6755015, 6325290, 6998342; the people are models, so keep the stock footage label)
 - **3D funnel:** `src/components/FunnelScene.tsx`
@@ -29,6 +29,7 @@ The domain is hosted on Vercel. Pushing to the `main` branch on GitHub updates t
 ## Check form validation
 ```bash
 node src/lib/validate.check.ts
+node src/lib/send.check.ts
 ```
 
 ## CI/CD

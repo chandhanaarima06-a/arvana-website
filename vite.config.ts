@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // Each page is a real HTML file so Google and AI search can read every page on its own.
-const pages = ['index.html', 'book-demo', 'services/clinic-website', 'services/seo-geo-aeo', 'services/meta-google-ads', 'services/whatsapp-ai-agent', 'services/crm-reminders-reviews', 'faq', 'privacy-policy', 'pricing-policy', 'terms', 'cookie-policy']
+const pages = ['index.html', 'book-demo', 'services/clinic-website', 'services/seo-geo-aeo', 'services/meta-google-ads', 'services/whatsapp-ai-agent', 'services/crm-reminders-reviews', 'playbooks/hair-clinics', 'playbooks/dental-clinics', 'playbooks/skin-clinics', 'faq', 'privacy-policy', 'pricing-policy', 'terms', 'cookie-policy']
 
 export default defineConfig({
   plugins: [react()],

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Check, Circle, Clock, Minus } from 'lucide-react'
+import { Check, Circle, Clock, Globe, MapPin, Minus, Phone } from 'lucide-react'
 import ChatDemo from './ChatDemo'
 import Clip from './Clip'
 
@@ -53,6 +53,38 @@ export function Dashboard() {
   )
 }
 
+function GoogleCheck() {
+  return (
+    <div className="screen gcheck">
+      <div className="screen-bar"><b>Google check: dentist in Anna Nagar</b><span className="pill">Sample result</span></div>
+      <svg viewBox="0 0 640 170" className="gmap" role="img" aria-label="Sample map with a pin on the clinic" preserveAspectRatio="xMidYMid slice">
+        <rect width="640" height="170" fill="#e8ece6" />
+        <path d="M0 0h150v62H0zM420 96h110v74H420z" fill="#cfe3c8" />
+        <path d="M-10 84 660 60M-10 140 660 128M190-10 214 180M380-10 396 180M560-10 548 180" stroke="#fff" strokeWidth="13" />
+        <path d="M-10 30C160 60 260 10 660 22" stroke="#f3d58a" strokeWidth="11" fill="none" />
+        <path d="M300 110c-18-24-28-36-28-50a28 28 0 1 1 56 0c0 14-10 26-28 50Z" fill="#a41418" /><circle cx="300" cy="60" r="10" fill="#fff" />
+      </svg>
+      <div className="gcheck-body">
+        <div>
+          <p className="gcheck-name">Sample Dental</p>
+          <p>Dental clinic in Anna Nagar, Chennai</p>
+          <p><b className="open">Open</b> until 7 pm</p>
+          <p className="gcheck-actions"><span><Phone size={16} aria-hidden="true" /> Call</span><span><MapPin size={16} aria-hidden="true" /> Directions</span><span><Globe size={16} aria-hidden="true" /> Website</span></p>
+        </div>
+        <div>
+          <h3>What we check</h3>
+          <ul className="dash-list">
+            <li className="is-done"><Check size={18} aria-hidden="true" /><span>Name, address and phone</span><b>Correct</b></li>
+            <li className="is-done"><Check size={18} aria-hidden="true" /><span>Opening hours</span><b>Correct</b></li>
+            <li className="is-done"><Check size={18} aria-hidden="true" /><span>Shown for this search</span><b>Found</b></li>
+            <li className="is-doing"><Clock size={18} aria-hidden="true" /><span>Aligner treatment page</span><b>To add</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Website() {
   return (
     <div className="sample-site">
@@ -60,7 +92,7 @@ function Website() {
         <div className="screen-bar"><b>On a computer</b><span className="pill">Sample site</span></div>
         <img src="/media/website-sample-desktop.jpg" width="1200" height="750" loading="lazy" alt="Sample dental clinic website with a WhatsApp button and a list of treatments" />
       </div>
-      <div className="sample-phone"><Clip name="website-sample" label="Scrolling through the sample clinic website on a phone" /></div>
+      <div className="sample-phone"><Clip name="website-sample" ratio="5 / 9" label="Scrolling through the sample clinic website on a phone" /></div>
     </div>
   )
 }
@@ -116,24 +148,25 @@ function Crm() {
   )
 }
 
-const SAMPLES: Record<string, { title: string; text: string; clip?: [name: string, label: string]; view: ReactNode }> = {
+const SAMPLES: Record<string, { title: string; text: string; clip?: [name: string, label: string, ratio?: string]; view: ReactNode; more?: ReactNode }> = {
   'clinic-website': { title: 'See a sample clinic website', text: 'The same site on a computer and on a phone, with WhatsApp always one tap away.', view: <Website /> },
-  'seo-geo-aeo': { title: 'See a sample progress dashboard', text: 'This is the kind of screen you log in to. It shows the work, the scores and what comes next.', clip: ['seo-patient-search', 'A woman searching on her phone'], view: <Dashboard /> },
+  'seo-geo-aeo': { title: 'See what we check on Google and AI search', text: 'A Google check, an AI search and the progress dashboard you log in to.', clip: ['ai-search', 'A patient asks an AI assistant for a dentist. The answer names the sample clinic and lists the pages it used.', '4 / 5'], view: <GoogleCheck />, more: <Dashboard /> },
   'meta-google-ads': { title: 'See sample ads', text: 'An Instagram ad that opens WhatsApp, a Google search ad, and a short video being filmed.', clip: ['ads-filming', 'A phone on a tripod filming a short video'], view: <Ads /> },
-  'whatsapp-ai-agent': { title: 'Watch the agent reply', text: 'Choose a language, or see how it handles a voice note.', clip: ['whatsapp-patient', 'A woman smiling while she types on her phone'], view: <ChatDemo /> },
+  'whatsapp-ai-agent': { title: 'Watch the agent reply', text: 'Choose a language, or see how it handles a voice note.', clip: ['whatsapp-booking', 'A patient asks for a Monday slot late on Sunday night, gets a reply in 4 seconds and is booked into the clinic schedule.', '4 / 5'], view: <ChatDemo /> },
   'crm-reminders-reviews': { title: 'See a sample appointment schedule', text: 'Each doctor\'s day, with confirmations, moved appointments and follow-ups in one screen.', clip: ['crm-reception', 'Two people at a clinic reception desk'], view: <Crm /> },
 }
 
 export default function StageSample({ page }: { page: string }) {
-  const { title, text, clip, view } = SAMPLES[page]
+  const { title, text, clip, view, more } = SAMPLES[page]
   return (
     <section className="section section-tint sample" id="sample">
       <div className="wrap">
         <div className="section-head"><h2>{title}</h2><p>{text}</p></div>
         <div className={clip ? 'sample-grid' : undefined}>
           {view}
-          {clip && <Clip name={clip[0]} label={clip[1]} />}
+          {clip && <Clip name={clip[0]} label={clip[1]} ratio={clip[2]} />}
         </div>
+        {more && <div className="sample-more">{more}</div>}
         <p className="muted sample-note">Made-up clinic and sample data, not client results. People in the videos and photos are stock footage models, not Arvana clients or patients.</p>
       </div>
     </section>

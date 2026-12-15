@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { Menu, X } from 'lucide-react'
 import DemoForm from './components/DemoForm'
-import { CONTACT, SERVICES, waLink } from './site'
+import { CLINICS, CONTACT, SERVICES, waLink } from './site'
 import Home from './pages/Home'
 import ServicePage from './pages/Service'
+import Playbook from './pages/Playbook'
 import Faq from './pages/Faq'
 import { CookiePolicy, PricingPolicy, PrivacyPolicy, Terms } from './pages/Legal'
 
@@ -72,32 +73,43 @@ function Footer() {
           <a className="btn btn-wa" href={waLink()} target="_blank" rel="noopener"><WhatsAppIcon /> Chat on WhatsApp</a>
         </div>
       </div>
-      <div className="wrap footer-grid">
-        <div>
-          <Logo />
-          <p>Websites, SEO and GEO, digital marketing, WhatsApp AI automation and CRM for hair, dental and skin clinics in India.</p>
-        </div>
+      <nav className="wrap footer-grid" aria-label="Footer">
         <div>
           <h3>Services</h3>
           {SERVICES.map(s => <a key={s.page} href={`/services/${s.page}/`}>{s.short}</a>)}
         </div>
         <div>
-          <h3>Contact</h3>
-          <a href={waLink()} target="_blank" rel="noopener">WhatsApp {CONTACT.phoneDisplay}</a>
-          <a href={`tel:+${CONTACT.phoneIntl}`}>Call {CONTACT.phoneDisplay}</a>
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          <a href={CONTACT.instagram} target="_blank" rel="noopener">Instagram {CONTACT.instagramHandle}</a>
+          <h3>Features</h3>
+          {SERVICES.flatMap(s => s.sections.map((x, i) => x.feature && <a key={x.feature} href={`/services/${s.page}/#s${i}`}>{x.feature}</a>))}
         </div>
         <div>
-          <h3>Help</h3>
+          <h3>Playbooks</h3>
+          {CLINICS.map(c => <a key={c.page} href={`/playbooks/${c.page}/`}>{c.name}</a>)}
+        </div>
+        <div>
+          <h3>Resources</h3>
           <a href="/faq/">FAQs</a>
+          <a href="/services/clinic-website/#sample">Sample website</a>
+          <a href="/services/seo-geo-aeo/#sample">Sample dashboard</a>
+          <a href="/services/whatsapp-ai-agent/#sample">Sample WhatsApp chat</a>
           <a href="/book-demo/">Book a free demo</a>
+        </div>
+        <div>
+          <h3>Company</h3>
           <a href="/pricing-policy/">Pricing Policy</a>
+          <a href="/pricing-policy/#refunds">Refund Policy</a>
           <a href="/terms/">Terms of Use</a>
           <a href="/privacy-policy/">Privacy Policy</a>
           <a href="/cookie-policy/">Cookie Policy</a>
           <a href="/cookie-policy/#settings">Cookie settings</a>
         </div>
+      </nav>
+      <div className="wrap footer-contact">
+        <Logo />
+        <a href={waLink()} target="_blank" rel="noopener">WhatsApp {CONTACT.phoneDisplay}</a>
+        <a href={`tel:+${CONTACT.phoneIntl}`}>Call us</a>
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        <a href={CONTACT.instagram} target="_blank" rel="noopener">Instagram {CONTACT.instagramHandle}</a>
       </div>
       <p className="wrap footer-base">© {new Date().getFullYear()} Arvana. All rights reserved.</p>
     </footer>
@@ -170,9 +182,13 @@ function BookDemo() {
 
 export default function App({ page }: { page: string }) {
   const service = SERVICES.find(s => s.page === page)
+  const clinic = CLINICS.find(c => c.page === page)
+  // The page is drawn by React, so the browser can't find #section by itself on first load. Waiting for the font avoids landing a little off.
+  useEffect(() => { if (location.hash) document.fonts.ready.then(() => document.getElementById(location.hash.slice(1))?.scrollIntoView()) }, [])
   const body =
     page === 'home' ? <Home /> :
     service ? <ServicePage service={service} /> :
+    clinic ? <Playbook clinic={clinic} /> :
     page === 'faq' ? <Faq /> :
     page === 'privacy-policy' ? <PrivacyPolicy /> :
     page === 'cookie-policy' ? <CookiePolicy /> :

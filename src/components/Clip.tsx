@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 
 /** A silent looping clip from /public/media. Plays only while on screen, and never by itself for visitors who prefer less motion. */
-export default function Clip({ name, label, onTime }: { name: string; label: string; onTime?: (seconds: number) => void }) {
+export default function Clip({ name, label, ratio = '4 / 3', onTime }: { name: string; label: string; ratio?: string; onTime?: (seconds: number) => void }) {
   const ref = useRef<HTMLVideoElement>(null)
   const stopped = useRef(false) // the visitor pressed pause, so scrolling back shouldn't restart it
   const [playing, setPlaying] = useState(false)
@@ -26,7 +26,7 @@ export default function Clip({ name, label, onTime }: { name: string; label: str
   }
 
   return (
-    <div className="clip">
+    <div className="clip" style={{ aspectRatio: ratio }}>
       <video ref={ref} src={`/media/${name}.mp4`} poster={`/media/${name}.jpg`} aria-label={label} muted loop playsInline preload="none"
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={e => onTime?.(e.currentTarget.currentTime)} />
       <button type="button" onClick={toggle} aria-label={`${playing ? 'Pause' : 'Play'} video: ${label}`}>{playing ? <Pause size={20} /> : <Play size={20} />}</button>

@@ -12,24 +12,24 @@ function BeforeAfter() {
   return (
     <div className="ba">
       <div className="ba-video">
-        <Clip name="before-after" label="A clinic worker with his head in his hands, then the same person smiling" onTime={t => setAfter(t > 3.1)} />
+        <Clip name="before-after" ratio="1 / 1" label="A clinic front desk. First, enquiries wait while the receptionist writes in a paper book. Then each enquiry gets a reply and is booked or followed up, and the receptionist smiles." onTime={t => setAfter(t > 7)} />
         <span className={`ba-chip ${after ? 'is-after' : ''}`} aria-hidden="true">{after ? 'With Arvana' : 'Before Arvana'}</span>
       </div>
       <div className="ba-lists">
         <div className={after ? '' : 'is-on'}>
           <h3>Before</h3>
           <ul className="ticks ticks-plain">
-            <li>WhatsApp messages wait until someone is free</li>
-            <li>Appointments live in a notebook</li>
-            <li>Nobody knows which ad brought the enquiry</li>
+            <li>Leads wait until someone is free to reply</li>
+            <li>Appointments are kept in a paper book</li>
+            <li>No one can see which leads still need a call back</li>
           </ul>
         </div>
         <div className={after ? 'is-on' : ''}>
           <h3>With Arvana</h3>
           <ul className="ticks">
-            <li>Every enquiry gets a reply in seconds</li>
-            <li>Bookings and reminders are in one schedule</li>
-            <li>You follow it all on a live dashboard</li>
+            <li>Every lead on WhatsApp gets a reply in seconds</li>
+            <li>Bookings, reminders and doctors share one schedule</li>
+            <li>Every lead shows its status: booked, visited or follow-up</li>
           </ul>
         </div>
       </div>
@@ -65,11 +65,11 @@ export default function Home() {
       <section className="section section-tint">
         <div className="wrap">
           <div className="section-head">
-            <h2>The same clinic, a much calmer day</h2>
-            <p>What changes when every message gets an answer and every appointment is in one place.</p>
+            <h2>Same front desk. No lead forgotten.</h2>
+            <p>How a clinic's leads and appointments look before and after Arvana.</p>
           </div>
           <BeforeAfter />
-          <p className="muted sample-note">Illustration with stock footage. The person shown is a model, not an Arvana client.</p>
+          <p className="muted sample-note">Illustration with stock footage and sample data. The people shown are models, not Arvana clients or patients.</p>
         </div>
       </section>
 
@@ -147,6 +147,7 @@ export default function Home() {
                 <p>{c.body}</p>
                 <p className="clinic-asks-label">Patients ask things like</p>
                 <ul>{c.asks.map(a => <li key={a}>{a}</li>)}</ul>
+                <a className="text-link" href={`/playbooks/${c.page}/`}>Open the {c.name.toLowerCase()} playbook</a>
               </article>
             ))}
           </div>

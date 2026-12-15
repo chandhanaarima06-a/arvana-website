@@ -12,7 +12,8 @@ export const CONTACT = {
 export const waLink = (text = 'Hi Arvana, I run a clinic and would like a free demo.') =>
   `https://wa.me/${CONTACT.phoneIntl}?text=${encodeURIComponent(text)}`
 
-export type Section = { heading: string; body?: string; points?: [string, string][] }
+/** `feature` is a short name. Sections that have one are listed under Features in the footer. */
+export type Section = { heading: string; feature?: string; body?: string; points?: [string, string][] }
 
 export type Service = {
   page: string
@@ -40,6 +41,7 @@ export const SERVICES: Service[] = [
     sections: [
       {
         heading: 'What we build',
+        feature: 'Treatment and doctor pages',
         body: 'Every page has one job: help a patient understand a treatment and start a conversation with your clinic.',
         points: [
           ['Treatment pages', 'A clear page for each treatment you offer, in plain language, with the questions patients usually ask.'],
@@ -77,6 +79,7 @@ export const SERVICES: Service[] = [
     sections: [
       {
         heading: 'SEO: showing up on Google',
+        feature: 'Google visibility',
         body: 'Search engine optimisation (SEO) is the work that helps your clinic appear when people search on Google, especially in your city and nearby areas.',
         points: [
           ['Google Business Profile', 'We set up and tidy your profile with the right timings, photos, services and contact details, so patients can find you on Google Maps.'],
@@ -87,6 +90,7 @@ export const SERVICES: Service[] = [
       },
       {
         heading: 'GEO and AEO: showing up in AI answers',
+        feature: 'AI search visibility',
         body: 'Generative engine optimisation (GEO) and answer engine optimisation (AEO) prepare your clinic\'s information so AI assistants can find it, understand it and mention it accurately.',
         points: [
           ['Clear answers on your site', 'Direct answers to patient questions, written so an AI tool can quote them correctly.'],
@@ -106,6 +110,7 @@ export const SERVICES: Service[] = [
       },
       {
         heading: 'Your live dashboard',
+        feature: 'Live progress dashboard',
         body: 'You don\'t have to wait for a report. Log in to see your project and its progress yourself, explained in plain words.',
         points: [
           ['Website scores', 'Speed, mobile-friendliness and SEO health.'],
@@ -130,6 +135,7 @@ export const SERVICES: Service[] = [
     sections: [
       {
         heading: 'Meta ads: Instagram and Facebook',
+        feature: 'Instagram and Facebook ads',
         body: 'Instagram is where many patients discover hair, skin and dental treatments. We run ads that reach people near your clinic who are likely to be interested.',
         points: [
           ['Click-to-WhatsApp ads', 'The patient taps the ad and a WhatsApp chat with your clinic opens. Our agent replies at once.'],
@@ -148,6 +154,7 @@ export const SERVICES: Service[] = [
       },
       {
         heading: 'Videos and image ads',
+        feature: 'Ad videos and images',
         body: 'Good ads need good creative. We make the content your ads run on.',
         points: [
           ['Short videos and reels', 'Scripts, shot lists and editing for short videos, such as doctor explainers, a clinic walk-through or a treatment explained simply.'],
@@ -187,6 +194,7 @@ export const SERVICES: Service[] = [
       },
       {
         heading: 'English, Hindi, Tamil and voice notes',
+        feature: 'Hindi, Tamil and voice notes',
         body: 'Patients write the way they speak. The agent understands all three languages, and patients who prefer talking can send a voice note.',
         points: [
           ['English', '"Do you have a slot tomorrow?"'],
@@ -197,6 +205,7 @@ export const SERVICES: Service[] = [
       },
       {
         heading: 'What the agent does',
+        feature: 'Booking and rescheduling',
         points: [
           ['Replies in seconds', 'Every enquiry gets a reply straight away, including at night, on Sundays and during busy clinic hours.'],
           ['Shares free slots', 'It checks your clinic\'s free appointment slots and offers the patient real options.'],
@@ -241,6 +250,7 @@ export const SERVICES: Service[] = [
     sections: [
       {
         heading: 'A CRM built for your clinic',
+        feature: 'Appointment schedule',
         body: 'A CRM (customer relationship manager) is one list of every patient enquiry and where it stands. We build it around how a clinic works.',
         points: [
           ['Every lead in one place', 'Leads from Instagram, Google, your website and WhatsApp, each tagged with where it came from.'],
@@ -251,6 +261,7 @@ export const SERVICES: Service[] = [
       },
       {
         heading: 'Reminders and alerts',
+        feature: 'Reminders and alerts',
         points: [
           ['Appointment reminders', 'Patients get a WhatsApp reminder before their visit, with an easy way to reschedule instead of skipping.'],
           ['Doctor alerts', 'Doctors and staff get alerts for new bookings and changes, so nobody is surprised.'],
@@ -262,6 +273,7 @@ export const SERVICES: Service[] = [
       },
       {
         heading: 'Follow-ups',
+        feature: 'Patient follow-ups',
         points: [
           ['Leads who went quiet', 'Patients who asked but didn\'t book get a polite follow-up.'],
           ['Next sessions', 'Reminders for treatments that need more than one visit, such as hair therapy sessions, skin treatment courses or dental check-ups.'],
@@ -279,19 +291,49 @@ export const SERVICES: Service[] = [
 
 export const CLINICS = [
   {
+    page: 'hair-clinics',
     name: 'Hair clinics',
+    title: 'Stay in touch while patients decide',
     body: 'Patients research hair treatments for weeks and message several clinics. Fast replies and polite follow-up keep you in the conversation.',
     asks: ['"What is the cost of a hair transplant consultation?"', '"Do you have a PRP slot this Saturday?"', '"Can you send your clinic location?"'],
+    ready: ['Consultation fee and what it includes', 'Treatments you offer, explained by your doctor', 'Doctor names, qualifications and registration details', 'Free consultation slots for each doctor'],
+    plan: [
+      'A page for each treatment that explains who it may suit, what the visit involves and the limits, checked by your doctor.',
+      'Clear answers to the questions people research for weeks, such as how a consultation works and how many visits to expect.',
+      'Short doctor explainers that inform, without before-and-after photos, testimonials or promised results.',
+      'Instant replies about consultation fees, slots and location, with anything medical passed to your team.',
+      'A polite follow-up for people who asked but didn\'t book and agreed to hear from you, and reminders between sessions.',
+    ],
   },
   {
+    page: 'dental-clinics',
     name: 'Dental clinics',
+    title: 'Answer urgent enquiries and keep check-ups on track',
     body: 'Dental enquiries are often urgent, and check-ups are easy to forget. Quick booking and timely reminders help with both.',
     asks: ['"I have tooth pain, can I come today?"', '"How much do aligners cost?"', '"Can I move my cleaning to next week?"'],
+    ready: ['Same-day slots you can offer', 'Consultation fee and the treatments you offer', 'Who takes over when a patient describes pain or an emergency', 'Timings, location pin and parking details'],
+    plan: [
+      'Timings, location and a WhatsApp button at the top, because someone with tooth pain won\'t scroll.',
+      'A complete Google Business Profile and pages for the treatments people search for near you.',
+      'Search ads for people looking for a dentist nearby, and simple videos about check-ups and cleaning.',
+      'Same-day slots offered in seconds. Messages about pain, swelling or an emergency go straight to your team.',
+      'Check-up reminders, easy rescheduling and one schedule for all your dentists.',
+    ],
   },
   {
+    page: 'skin-clinics',
     name: 'Skin clinics',
+    title: 'Keep every session of the course on schedule',
     body: 'Skin treatments usually need several sessions. Reminders help patients keep track of the course their doctor planned.',
     asks: ['"Do you do laser hair removal?"', '"Send me your treatment brochure."', '"When is my next session?"'],
+    ready: ['Treatment list and brochure', 'Consultation fee', 'Doctor names, qualifications and registration details', 'Usual gap between sessions, set by your doctor'],
+    plan: [
+      'Treatment pages that explain sessions, aftercare and possible side effects in plain words, checked by your doctor.',
+      'Helpful answers to common skin questions, written so Google and AI assistants can read them correctly.',
+      'Factual Instagram posts and ads about your services, with no beauty promises, filters or pressure offers.',
+      'Brochures, slots and session dates sent on request. Photos and symptoms go to your team, not the AI.',
+      'The next session booked before the patient forgets, with a reminder and an easy way to reschedule.',
+    ],
   },
 ]
 
@@ -308,6 +350,7 @@ export const FAQS: [string, string][] = [
   ['Which languages does the WhatsApp agent understand?', 'English, Hindi and Tamil. It also understands voice notes.'],
   ['How long does SEO and GEO take?', 'Around 3 months is a fair point to look for progress. Google and AI companies decide their own results, so we don\'t guarantee rankings. Your live dashboard shows the work and the changes as they happen.'],
   ['How much does it cost?', 'It depends on which services you need. You get a written quote after the free demo. See our Pricing Policy for how quotes, offers and ad budgets work.'],
+  ['What if I cancel or need a refund?', 'Your written quote states the notice, cancellation and refund terms before you pay. The Refund Policy on our Pricing Policy page explains how to ask.'],
   ['What is GEO and AEO?', 'Generative engine optimisation (GEO) and answer engine optimisation (AEO) prepare your clinic\'s information so AI assistants like ChatGPT, Gemini and Perplexity can find it and describe it accurately.'],
   ['What can I see on the live dashboard?', 'Your project progress, website and search scores, AI visibility checks, enquiries, time to first reply, bookings and visits, depending on the services you take.'],
   ['Do I need to take every service?', 'No. Tell us in the demo where you are losing enquiries today and we\'ll suggest where to start.'],

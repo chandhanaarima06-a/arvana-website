@@ -146,7 +146,7 @@ export function CookiePolicy() {
 
 export function PricingPolicy() {
   return (
-    <Doc title="Pricing Policy" intro="This page explains how we price our work, what is billed separately and how offers work. It's written for clinics. For patient treatment fees, ask your clinic.">
+    <Doc title="Pricing Policy" intro="This page explains how we price our work, what is billed separately, and how offers and refunds work. It's written for clinics. For patient treatment fees, ask your clinic.">
       <h2>How you get a price</h2>
       <p>We don't list prices on this website yet, because the cost depends on the services you choose and the size of your clinic. After a free demo we send you a written quote. Work starts only after you approve it in writing.</p>
 
@@ -177,6 +177,16 @@ export function PricingPolicy() {
 
       <h2>Results</h2>
       <p>Our fees pay for the work described in your quote. They don't buy a guaranteed ranking, number of enquiries, bookings or income, because those also depend on things outside our control.</p>
+
+      <h2 id="refunds">Refund Policy</h2>
+      <p>Your written quote states the notice, cancellation and refund terms for the services you choose, so you can read them before you pay.</p>
+      <ul>
+        <li><b>How to ask:</b> email <Mail /> with your clinic name, invoice number and the reason. We'll confirm that we've received it and reply in writing.</li>
+        <li><b>Paid twice or charged the wrong amount:</b> tell us, and we'll return the extra amount to the payment method you used.</li>
+        <li><b>Money paid to other companies:</b> ad budget already spent, WhatsApp message charges, domain names and similar costs follow that company's own refund rules.</li>
+        <li><b>Patient payments:</b> refunds for treatment or appointments are handled by the clinic, not by Arvana.</li>
+      </ul>
+      <p>Nothing here removes any refund right you have under Indian law.</p>
 
       <h2>Questions about a price or bill</h2>
       <p>Email <Mail /> or WhatsApp {CONTACT.phoneDisplay}. If this page and your signed agreement say different things, your signed agreement applies.</p>

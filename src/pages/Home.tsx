@@ -12,7 +12,7 @@ function BeforeAfter() {
   return (
     <div className="ba">
       <div className="ba-video">
-        <Clip name="before-after" ratio="1 / 1" label="A clinic front desk. First, enquiries wait while the receptionist writes in a paper book. Then each enquiry gets a reply and is booked or followed up, and the receptionist smiles." onTime={t => setAfter(t > 7)} />
+        <Clip name="before-after" ratio="1 / 1" label="A clinic front desk. First, enquiries wait while the receptionist writes in a paper book. Then a laptop running the Arvana dashboard books or follows up each one, and the receptionist smiles behind it." onTime={t => setAfter(t > 7)} />
         <span className={`ba-chip ${after ? 'is-after' : ''}`} aria-hidden="true">{after ? 'With Arvana' : 'Before Arvana'}</span>
       </div>
       <div className="ba-lists">
@@ -69,7 +69,7 @@ export default function Home() {
             <p>How a clinic's leads and appointments look before and after Arvana.</p>
           </div>
           <BeforeAfter />
-          <p className="muted sample-note">Illustration with stock footage and sample data. The people shown are models, not Arvana clients or patients.</p>
+          <p className="muted sample-note">Illustration with stock footage, a computer-made laptop and sample data. The people shown are models, not Arvana clients or patients.</p>
         </div>
       </section>
 

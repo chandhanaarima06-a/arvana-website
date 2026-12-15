@@ -18,7 +18,7 @@ export type Service = {
   page: string
   stage: number
   short: string
-  name: string
+  outcome: string
   title: string
   summary: string
   intro: string
@@ -29,65 +29,101 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   {
-    page: 'website-seo-ai-search',
+    page: 'clinic-website',
     stage: 0,
-    short: 'Get found',
-    name: 'Website, SEO and AI search',
-    title: 'A clinic website, SEO, GEO and AEO',
-    summary: 'A fast website, local SEO, and optimisation for AI search, with a dashboard that shows your scores.',
+    short: 'Website',
+    outcome: 'A fast website patients can book from',
+    title: 'A clinic website built to start conversations',
+    summary: 'A fast, mobile-first website with treatment pages, doctor profiles and one-tap WhatsApp booking.',
     intro:
-      'Most patients search before they call. They type "hair transplant near me" into Google, or ask ChatGPT, Gemini or Google\'s AI answers which dental clinic to visit. This stage makes sure your clinic is the one they find, and that the website turns that visit into a WhatsApp enquiry.',
+      'Your website is where patients decide whether to contact you. We design and build one that loads quickly on a phone, explains your treatments clearly and opens a WhatsApp chat with your clinic in one tap.',
     sections: [
       {
-        heading: 'Your clinic website',
-        body: 'We design and build a website made for patients on phones. Every page has one job: help a patient understand a treatment and start a conversation with your clinic.',
+        heading: 'What we build',
+        body: 'Every page has one job: help a patient understand a treatment and start a conversation with your clinic.',
         points: [
-          ['Treatment pages', 'A clear page for each treatment you offer, in plain language patients understand, with the questions they usually ask.'],
-          ['Doctor profiles', 'Qualifications and experience, so patients know who will treat them.'],
-          ['One-tap WhatsApp', 'Every page has a WhatsApp button that opens a chat with your clinic, where our agent replies straight away.'],
-          ['Fast on mobile', 'Built to load quickly on mobile data, because a slow page loses the patient before they read anything.'],
+          ['Treatment pages', 'A clear page for each treatment you offer, in plain language, with the questions patients usually ask.'],
+          ['Doctor profiles', 'Names, qualifications and registration details, so patients know who will treat them.'],
+          ['One-tap WhatsApp', 'A WhatsApp button on every page opens a chat with your clinic, where the AI agent replies in seconds.'],
+          ['Location and timings', 'Your address, map, phone number and opening hours, easy to find on every page.'],
         ],
       },
+      {
+        heading: 'Good on every phone',
+        points: [
+          ['Fast to load', 'Light pages and compressed images, so patients on mobile data aren\'t kept waiting.'],
+          ['Easy to use', 'Readable text, large buttons and short forms that work with one thumb.'],
+          ['Ready for Google', 'Titles, page structure and clinic details are set up from the first day, so SEO work has a solid base.'],
+          ['Privacy built in', 'A privacy policy page and clear consent on every form that collects patient details.'],
+        ],
+      },
+      {
+        heading: 'Connected to everything else',
+        body: 'Enquiries from your website go to WhatsApp and into your CRM, tagged as website enquiries. Visits and enquiries also appear on your live dashboard.',
+      },
+    ],
+    youGet: ['A mobile-first clinic website', 'Treatment pages and doctor profiles', 'WhatsApp and enquiry forms connected to your CRM', 'Website activity on your live dashboard'],
+    weNeed: ['Your treatments, timings and doctor details', 'Your logo and clinic photos', 'Your domain name, if you have one'],
+  },
+  {
+    page: 'seo-geo-aeo',
+    stage: 1,
+    short: 'SEO & GEO',
+    outcome: 'Be easier to find on Google and in AI answers',
+    title: 'SEO, GEO and AEO, with a live progress dashboard',
+    summary: 'Google SEO and AI search optimisation, with progress to look for over about 3 months and a live dashboard to follow it.',
+    intro:
+      'Patients search on Google, and now they also ask ChatGPT, Gemini and other AI assistants. We improve how clearly your clinic appears in both, and you follow the work yourself on a live dashboard.',
+    sections: [
       {
         heading: 'SEO: showing up on Google',
         body: 'Search engine optimisation (SEO) is the work that helps your clinic appear when people search on Google, especially in your city and nearby areas.',
         points: [
-          ['Google Business Profile', 'We set up and tidy your profile so you show on Google Maps with the right timings, photos, services and booking link.'],
-          ['Local search terms', 'Pages written around what patients in your area actually search for, like "teeth aligners in your city".'],
+          ['Google Business Profile', 'We set up and tidy your profile with the right timings, photos, services and contact details, so patients can find you on Google Maps.'],
+          ['Local search terms', 'Pages written around what patients in your area search for, like "teeth aligners in Chennai".'],
           ['Technical health', 'Page speed, mobile layout, titles and structured data that help Google understand your pages.'],
-          ['Reviews', 'Steady, genuine Google reviews from real patients, collected by the WhatsApp agent after each visit.'],
+          ['Helpful articles', 'Factual answers to common patient questions, checked by your doctor before they go live.'],
         ],
       },
       {
         heading: 'GEO and AEO: showing up in AI answers',
-        body: 'More patients now ask AI assistants instead of scrolling through search results. Generative engine optimisation (GEO) and answer engine optimisation (AEO) mean preparing your clinic\'s information so tools like ChatGPT, Gemini, Perplexity and Google\'s AI answers can find it, trust it and mention it.',
+        body: 'Generative engine optimisation (GEO) and answer engine optimisation (AEO) prepare your clinic\'s information so AI assistants can find it, understand it and mention it accurately.',
         points: [
-          ['Clear answers on your site', 'Direct answers to common patient questions, written so an AI tool can quote them accurately.'],
-          ['Consistent clinic details', 'The same name, address, phone and treatments everywhere online, so AI tools don\'t get confused.'],
-          ['Structured data', 'Behind-the-scenes labels that tell machines what each page is about: your clinic, doctors, treatments and FAQs.'],
-          ['Regular AI checks', 'We ask AI assistants the questions your patients ask and track whether your clinic appears.'],
+          ['Clear answers on your site', 'Direct answers to patient questions, written so an AI tool can quote them correctly.'],
+          ['Consistent clinic details', 'The same name, address, phone and treatments everywhere online.'],
+          ['Structured data', 'Behind-the-scenes labels that tell machines about your clinic, doctors, treatments and FAQs.'],
+          ['Regular AI checks', 'We ask AI assistants the questions your patients ask and record whether your clinic appears.'],
         ],
       },
       {
-        heading: 'Dashboards you can read',
-        body: 'You get a dashboard that shows how your website and search presence are doing, explained in plain words, not jargon.',
+        heading: 'What the first 3 months look like',
+        body: 'SEO and GEO take time. We plan the work in 3-month cycles, and around 3 months is a fair point to look for progress. Google and AI companies decide their own results, so nobody can honestly guarantee a ranking or a date.',
         points: [
-          ['Website scores', 'Speed, mobile-friendliness and SEO health scores for your site.'],
-          ['Search visibility', 'Which searches you appear for on Google, and how that changes over time.'],
-          ['AI search visibility', 'Whether AI assistants mention your clinic for the questions we track.'],
-          ['Enquiries from the website', 'How many website visitors started a WhatsApp chat or filled a form.'],
+          ['Month 1: Fix', 'Check the website, correct technical problems and complete your Google Business Profile.'],
+          ['Month 2: Build', 'Publish treatment pages, patient answers and structured data.'],
+          ['Month 3: Measure', 'Compare your visibility with the starting point and plan the next cycle.'],
+        ],
+      },
+      {
+        heading: 'Your live dashboard',
+        body: 'You don\'t have to wait for a report. Log in to see your project and its progress yourself, explained in plain words.',
+        points: [
+          ['Website scores', 'Speed, mobile-friendliness and SEO health.'],
+          ['Google visibility', 'Which searches you appear for, and how that changes over time.'],
+          ['AI visibility', 'Whether AI assistants mention your clinic for the questions we track.'],
+          ['Project progress', 'What is done, what we are working on and what comes next.'],
         ],
       },
     ],
-    youGet: ['A mobile-first clinic website', 'Google Business Profile set up and maintained', 'SEO, GEO and AEO work on an ongoing basis', 'A dashboard with your scores'],
-    weNeed: ['Your treatments, timings and doctor details', 'Access to your Google Business Profile (or we help you create one)', 'Clinic photos, or a time for us to take them'],
+    youGet: ['SEO, GEO and AEO work in 3-month cycles', 'Google Business Profile set up and maintained', 'A live dashboard for your project', 'A starting-point check to compare against'],
+    weNeed: ['Access to your website and Google Business Profile', 'Your treatments and the areas you serve', 'A doctor to check health content before it is published'],
   },
   {
     page: 'meta-google-ads',
-    stage: 1,
-    short: 'Get enquiries',
-    name: 'Meta and Google ads',
-    title: 'Meta and Google ads, with the videos and images to run them',
+    stage: 2,
+    short: 'Digital Marketing & Ads',
+    outcome: 'Bring in enquiries from Instagram, Facebook and Google',
+    title: 'Digital marketing: Instagram, Facebook and Google ads',
     summary: 'Instagram, Facebook and Google ads planned and run for you, with short videos and image ads.',
     intro:
       'Search brings patients who are already looking. Ads reach the ones who are thinking about a treatment but haven\'t searched yet. We plan, create and run the ads, and send every lead straight to WhatsApp so it\'s answered in seconds, not hours.',
@@ -103,7 +139,7 @@ export const SERVICES: Service[] = [
       },
       {
         heading: 'Google ads',
-        body: 'Google search ads show your clinic at the top when someone searches for a treatment in your area, right at the moment they are looking.',
+        body: 'Google search ads can show your clinic when someone searches for a treatment in your area, right at the moment they are looking.',
         points: [
           ['Search ads', 'Ads for treatment searches in your city, written for the question the patient typed.'],
           ['Call and WhatsApp extensions', 'Patients can call or open WhatsApp straight from the ad.'],
@@ -116,7 +152,15 @@ export const SERVICES: Service[] = [
         points: [
           ['Short videos and reels', 'Scripts, shot lists and editing for short videos, such as doctor explainers, a clinic walk-through or a treatment explained simply.'],
           ['Static ads', 'Image ads and carousels in your clinic\'s look, sized for Instagram, Facebook and Google.'],
-          ['Healthcare-safe messaging', 'Creative that follows the platforms\' advertising policies for health services. No misleading promises.'],
+        ],
+      },
+      {
+        heading: 'Healthcare advertising, done carefully',
+        body: 'Doctors and clinics in India have to follow advertising rules, including the National Medical Commission\'s October 2026 guidelines. We keep your ads factual and you approve every one before it runs.',
+        points: [
+          ['What we use', 'Facts such as your services, facilities, timings, location, and doctors\' qualifications and registration details.'],
+          ['What we avoid', 'Guaranteed results, "best doctor" claims, patient testimonials, before-and-after treatment photos and pressure discounts.'],
+          ['Your final say', 'You know the rules that apply to your registration. Nothing is published without your approval.'],
         ],
       },
       {
@@ -129,17 +173,27 @@ export const SERVICES: Service[] = [
   },
   {
     page: 'whatsapp-ai-agent',
-    stage: 2,
-    short: 'Book the appointment',
-    name: 'WhatsApp AI agent',
-    title: 'A WhatsApp AI agent that replies in seconds and books the appointment',
-    summary: 'Replies to every enquiry in seconds, shares free slots, books, reschedules and sends what patients ask for.',
+    stage: 3,
+    short: 'WhatsApp AI Automation',
+    outcome: 'Reply in seconds and book the appointment',
+    title: 'WhatsApp AI automation that replies in seconds',
+    summary: 'Replies in seconds in English, Hindi and Tamil, understands voice notes, and books or reschedules appointments.',
     intro:
       'Patients often message more than one clinic, so a fast reply matters. Our WhatsApp agent replies in seconds, day or night, and answers exactly what the patient asked, nothing more. When they are ready, it books the appointment.',
     sections: [
       {
         heading: 'It answers only what is asked',
         body: 'Patients don\'t want long messages. The agent reads the question and answers that one question clearly. If they ask for the location, they get the maps pin. If they ask about payment, they get the payment link. No wall of text.',
+      },
+      {
+        heading: 'English, Hindi, Tamil and voice notes',
+        body: 'Patients write the way they speak. The agent understands all three languages, and patients who prefer talking can send a voice note.',
+        points: [
+          ['English', '"Do you have a slot tomorrow?"'],
+          ['हिंदी (Hindi)', '"कल का समय मिलेगा?"'],
+          ['தமிழ் (Tamil)', '"நாளைக்கு நேரம் கிடைக்குமா?"'],
+          ['Voice notes', 'The agent listens to the voice note, understands the question and replies.'],
+        ],
       },
       {
         heading: 'What the agent does',
@@ -157,31 +211,40 @@ export const SERVICES: Service[] = [
       },
       {
         heading: 'Trained on your clinic',
-        body: 'We set up the agent with your treatments, timings, doctors, brochures, payment links and location. You decide what it should answer and when a question should go to your team. You can see every conversation.',
+        body: 'We set up the agent with your treatments, timings, doctors, brochures, payment links and location. You decide what it should answer and when a question should go to your team.',
+      },
+      {
+        heading: 'Safe for patients',
+        points: [
+          ['No medical advice', 'The agent handles bookings and clinic information. It does not diagnose, prescribe or judge symptoms. Those questions go to your team.'],
+          ['A person is available', 'Patients can ask for a member of your staff at any point.'],
+          ['Permission first', 'WhatsApp requires patients to agree before a business sends them reminders or follow-ups, and they can opt out at any time.'],
+        ],
       },
       {
         heading: 'Fewer enquiries lost',
         body: 'Enquiries often go cold when nobody is free to reply. With the agent, every message gets a reply and a next step, and your front desk can focus on the patients in front of them.',
       },
     ],
-    youGet: ['A WhatsApp agent set up for your clinic', 'Booking, rescheduling and reminders', 'Brochure, payment link and maps pin replies', 'Doctor and staff alerts'],
+    youGet: ['A WhatsApp agent set up for your clinic', 'English, Hindi, Tamil and voice notes', 'Booking, rescheduling and reminders', 'Brochure, payment link and maps pin replies', 'Doctor and staff alerts'],
     weNeed: ['The WhatsApp number patients should message', 'Your appointment calendar or slot timings', 'Your brochure, payment link and location'],
   },
   {
     page: 'crm-reminders-reviews',
-    stage: 3,
-    short: 'Make sure they show up',
-    name: 'CRM, reminders and reviews',
-    title: 'A clinic CRM with reminders, reviews and follow-ups',
-    summary: 'Every lead tracked from enquiry to visit, with reminders, doctor alerts, review requests and follow-ups.',
+    stage: 4,
+    short: 'CRM & Follow-ups',
+    outcome: 'Every patient, appointment and follow-up in one place',
+    title: 'A clinic CRM with appointments and follow-ups',
+    summary: 'One place for every enquiry and appointment schedule, with reminders, doctor alerts and follow-ups.',
     intro:
-      'A booking only counts when the patient walks in. This stage reduces no-shows, brings patients back for their next session and turns happy patients into Google reviews. Your CRM shows the whole journey in one place.',
+      'A booking only counts when the patient walks in. Your CRM holds the appointment schedule, reminds patients before they visit and shows who needs a follow-up, all in one place.',
     sections: [
       {
         heading: 'A CRM built for your clinic',
         body: 'A CRM (customer relationship manager) is one list of every patient enquiry and where it stands. We build it around how a clinic works.',
         points: [
           ['Every lead in one place', 'Leads from Instagram, Google, your website and WhatsApp, each tagged with where it came from.'],
+          ['Appointment schedule', 'Your day and week by doctor and time, including new, moved and cancelled appointments.'],
           ['Clear stages', 'New enquiry, replied, booked, visited, follow-up due. You see at a glance who needs what.'],
           ['Patient history', 'Past conversations and visits, so your team has context before they talk to a patient.'],
         ],
@@ -195,7 +258,7 @@ export const SERVICES: Service[] = [
       },
       {
         heading: 'Google reviews',
-        body: 'After a visit, the agent thanks the patient and asks for a Google review with a direct link. More genuine reviews help your clinic rank better on Google Maps and look trustworthy to new patients.',
+        body: 'After a visit, the agent can thank the patient and share your Google review link. Every patient gets the same link: no rewards, no filtering and no suggested wording. Rules on doctors asking for reviews are strict, so this stays off until you confirm it is allowed for your clinic.',
       },
       {
         heading: 'Follow-ups',
@@ -209,26 +272,26 @@ export const SERVICES: Service[] = [
         body: 'Your dashboard follows the whole funnel: enquiries, time to first reply, bookings and show-ups. You can see where patients drop off and what to fix first.',
       },
     ],
-    youGet: ['A CRM set up for your clinic', 'Automatic reminders and doctor alerts', 'Google review requests after visits', 'Follow-ups and a funnel dashboard'],
-    weNeed: ['Your current way of tracking patients, if any', 'Your Google review link', 'Which treatments need follow-up visits'],
+    youGet: ['A CRM set up for your clinic', 'An appointment schedule for your doctors', 'Automatic reminders and doctor alerts', 'Follow-ups and a live dashboard'],
+    weNeed: ['Your current way of tracking patients, if any', 'Your doctors\' schedules', 'Which treatments need follow-up visits'],
   },
 ]
 
 export const CLINICS = [
   {
     name: 'Hair clinics',
-    body: 'Patients research hair treatments for weeks and message several clinics. Fast replies and steady follow-up decide who books.',
+    body: 'Patients research hair treatments for weeks and message several clinics. Fast replies and polite follow-up keep you in the conversation.',
     asks: ['"What is the cost of a hair transplant consultation?"', '"Do you have a PRP slot this Saturday?"', '"Can you send your clinic location?"'],
   },
   {
     name: 'Dental clinics',
-    body: 'Dental enquiries are often urgent, and check-ups are easy to forget. Quick booking and reminders keep the chairs full.',
+    body: 'Dental enquiries are often urgent, and check-ups are easy to forget. Quick booking and timely reminders help with both.',
     asks: ['"I have tooth pain, can I come today?"', '"How much do aligners cost?"', '"Can I move my cleaning to next week?"'],
   },
   {
     name: 'Skin clinics',
-    body: 'Skin treatments usually need several sessions. Reminders and follow-ups bring patients back for the full course.',
-    asks: ['"Do you have offers on laser sessions?"', '"Send me your treatment brochure."', '"When is my next session?"'],
+    body: 'Skin treatments usually need several sessions. Reminders help patients keep track of the course their doctor planned.',
+    asks: ['"Do you do laser hair removal?"', '"Send me your treatment brochure."', '"When is my next session?"'],
   },
 ]
 
@@ -240,19 +303,23 @@ export const STEPS: [string, string][] = [
 ]
 
 export const FAQS: [string, string][] = [
-  ['What does Arvana do?', 'Arvana runs the full patient funnel for clinics. We get your clinic found on Google and AI search, bring in enquiries with Instagram and Google ads, reply to every WhatsApp enquiry in seconds with an AI agent that books appointments, and reduce no-shows with reminders and follow-ups.'],
+  ['What does Arvana do?', 'Five things, connected: a clinic website, SEO and GEO, digital marketing and ads, WhatsApp AI automation, and a CRM with appointment schedules and follow-ups. You can follow progress on a live dashboard.'],
   ['Which clinics do you work with?', 'Hair, dental and skin clinics in India.'],
-  ['Do I need to take every service?', 'Tell us in the demo where you are losing patients today. We\'ll suggest where to start, whether that\'s the website, ads, the WhatsApp agent or the full funnel.'],
-  ['What is GEO and AEO?', 'Generative engine optimisation (GEO) and answer engine optimisation (AEO) prepare your clinic\'s information so AI assistants like ChatGPT, Gemini, Perplexity and Google\'s AI answers can find your clinic and mention it when patients ask for recommendations.'],
-  ['What can the WhatsApp agent answer?', 'It shares free slots, books and reschedules appointments, sends your brochure, payment link and maps pin when asked, sends reminders and alerts your doctor about new bookings. It answers only what the patient asks.'],
+  ['Which languages does the WhatsApp agent understand?', 'English, Hindi and Tamil. It also understands voice notes.'],
+  ['How long does SEO and GEO take?', 'Around 3 months is a fair point to look for progress. Google and AI companies decide their own results, so we don\'t guarantee rankings. Your live dashboard shows the work and the changes as they happen.'],
+  ['How much does it cost?', 'It depends on which services you need. You get a written quote after the free demo. See our Pricing Policy for how quotes, offers and ad budgets work.'],
+  ['What is GEO and AEO?', 'Generative engine optimisation (GEO) and answer engine optimisation (AEO) prepare your clinic\'s information so AI assistants like ChatGPT, Gemini and Perplexity can find it and describe it accurately.'],
+  ['What can I see on the live dashboard?', 'Your project progress, website and search scores, AI visibility checks, enquiries, time to first reply, bookings and visits, depending on the services you take.'],
+  ['Do I need to take every service?', 'No. Tell us in the demo where you are losing enquiries today and we\'ll suggest where to start.'],
+  ['What can the WhatsApp agent do?', 'It shares free slots, books and reschedules appointments, sends your brochure, payment link and maps pin when asked, sends reminders and alerts your doctor about new bookings.'],
+  ['Does the agent give medical advice?', 'No. It handles bookings and clinic information. Medical questions go to your team.'],
   ['Does the agent replace my receptionist?', 'No. It handles routine questions and bookings so your front desk can focus on patients in the clinic. You decide which questions go to your team.'],
-  ['Can I see the conversations?', 'Yes. You can see every conversation the agent has with your patients.'],
-  ['Who pays for the ads?', 'Your ad budget is paid to Meta and Google. We plan, create and run the ads for you.'],
-  ['How much does it cost?', 'It depends on which services you need. We share a clear quote after the free demo, once we understand your clinic.'],
-  ['What happens in the free demo?', 'We show the WhatsApp agent answering and booking an enquiry, look at how patients reach your clinic today and suggest what to fix first. There is no obligation.'],
-  ['How do I book a demo?', 'Fill in the demo form on this site, or message us on WhatsApp at +91 77084 31829.'],
-  ['How can I contact you?', 'WhatsApp or call +91 77084 31829, email arvanahq@gmail.com, or message @arvanahq on Instagram.'],
+  ['Do you guarantee more patients?', 'No. Results depend on your location, treatments, budget and competition. We show you the real numbers on your dashboard so you can judge the work yourself.'],
+  ['Are clinic ads allowed in India?', 'There are rules. The National Medical Commission\'s October 2026 guidelines restrict testimonials, before-and-after photos, guarantees and some offers for doctors. We keep ads factual, and you approve each one before it runs.'],
+  ['Who pays for the ads?', 'Your ad budget is separate from our fee and goes to Meta and Google. We plan, create and run the ads for you.'],
+  ['What happens in the free demo?', 'We show the WhatsApp agent answering and booking an enquiry, look at how patients reach your clinic today and suggest what to fix first.'],
+  ['How can I contact you?', 'WhatsApp or call +91 77084 31829, email arvanahq@gmail.com, or message @arvanahq on Instagram. You can also fill in the demo form on this site.'],
 ]
 
-export const NEEDS = ['Website', 'SEO and AI search', 'Instagram and Google ads', 'WhatsApp AI agent', 'CRM and reminders', 'The full funnel', 'Not sure yet']
+export const NEEDS = ['Website', 'SEO & GEO', 'Digital marketing & ads', 'WhatsApp AI automation', 'CRM & follow-ups', 'Everything', 'Not sure yet']
 export const CLINIC_TYPES = ['Hair clinic', 'Dental clinic', 'Skin clinic', 'More than one', 'Other']

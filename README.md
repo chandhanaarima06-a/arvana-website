@@ -11,11 +11,13 @@ Open http://localhost:5173.
 
 ## Where things are
 - **All text, services, FAQs and contact details:** `src/site.ts`. Most wording changes happen here.
-- **Privacy and cookie policies:** `src/pages/Legal.tsx`
+- **Privacy, cookie, pricing and terms pages:** `src/pages/Legal.tsx`
 - **Demo form:** `src/components/DemoForm.tsx` (sends to FormSubmit, which emails arvanahq@gmail.com)
+- **Sample screens on each service page:** `src/components/Samples.tsx`
+- **Videos:** `public/media/` (free Pexels stock clips 6631331, 6631328, 4584809, 4326426, 6325290, 6998342; the people are models, so keep the stock footage label)
 - **3D funnel:** `src/components/FunnelScene.tsx`
 - **Look and colours:** `src/styles.css` (colour variables at the top)
-- **Pages:** each page has its own `index.html` (home, `services/*`, `faq`, `privacy-policy`, `cookie-policy`, `book-demo`). If you add a page, also add it to `vite.config.ts` and `public/sitemap.xml`.
+- **Pages:** each page has its own `index.html` (home, `services/*`, `faq`, `privacy-policy`, `cookie-policy`, `pricing-policy`, `terms`, `book-demo`). If you add a page, also add it to `vite.config.ts`, `public/sitemap.xml` and `.github/workflows/ci.yml`.
 
 ## Demo form emails
 The form posts to `https://formsubmit.co/ajax/arvanahq@gmail.com`. The **first** submission from the live site sends an activation email to arvanahq@gmail.com: open it and click **Activate**. Every later submission then arrives as an email.

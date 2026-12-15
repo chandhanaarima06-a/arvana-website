@@ -1,78 +1,37 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
-import { CalendarCheck, CreditCard, MapPin } from 'lucide-react'
+import { Suspense, lazy, useState } from 'react'
 const FunnelScene = lazy(() => import('../components/FunnelScene'))
-const StoryScene = lazy(() => import('../components/StoryScene'))
+import ChatDemo from '../components/ChatDemo'
+import Clip from '../components/Clip'
+import { Dashboard } from '../components/Samples'
 import DemoForm from '../components/DemoForm'
 import { DemoButton, WhatsAppIcon } from '../App'
 import { CLINICS, FAQS, SERVICES, STEPS, waLink } from '../site'
 
-type Msg = { from: 'patient' | 'agent'; text: string; card?: 'map' | 'pay' | 'booked' }
-
-// A sample conversation for a made-up clinic, labelled as a sample on the page.
-const CHAT: Msg[] = [
-  { from: 'patient', text: 'Hi, do you have a slot tomorrow for teeth cleaning?' },
-  { from: 'agent', text: 'Hi! Yes, tomorrow we have 11:00 am and 4:30 pm free. Which suits you?' },
-  { from: 'patient', text: '4:30 please' },
-  { from: 'agent', text: 'Done. Your cleaning is booked for tomorrow, 4:30 pm.', card: 'booked' },
-  { from: 'patient', text: 'Can you send the location?' },
-  { from: 'agent', text: 'Here you go.', card: 'map' },
-  { from: 'patient', text: 'How do I pay?' },
-  { from: 'agent', text: 'You can pay securely here.', card: 'pay' },
-  { from: 'patient', text: 'Can we move it to Saturday instead?' },
-  { from: 'agent', text: 'Sure. Saturday has 10:00 am and 2:00 pm free. Which one?' },
-]
-
-const CARDS = {
-  booked: [CalendarCheck, 'Appointment confirmed', 'Reminder will be sent before your visit'],
-  map: [MapPin, 'Clinic location', 'Open in Google Maps'],
-  pay: [CreditCard, 'Payment link', 'Tap to pay'],
-} as const
-
-function ChatDemo() {
-  const box = useRef<HTMLDivElement>(null)
-  const [shown, setShown] = useState(0)
-  const [run, setRun] = useState(0)
-
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setShown(CHAT.length)
-    const el = box.current!
-    let timer = 0
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      io.disconnect()
-      let i = 0
-      const tick = () => { setShown(++i); if (i < CHAT.length) timer = setTimeout(tick, CHAT[i].from === 'agent' ? 1100 : 1500) }
-      timer = setTimeout(tick, 400)
-    }, { threshold: 0.4 })
-    io.observe(el)
-    return () => { io.disconnect(); clearTimeout(timer) }
-  }, [run])
-
-  useEffect(() => { const log = box.current?.querySelector('.chat-log'); log?.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }) }, [shown])
-
-  const typing = shown < CHAT.length && shown > 0 && CHAT[shown]?.from === 'agent'
+function BeforeAfter() {
+  const [after, setAfter] = useState(false)
   return (
-    <div className="phone" ref={box}>
-      <div className="phone-top">
-        <span className="phone-avatar">S</span>
-        <div><strong>Sample Dental Clinic</strong><small>{typing ? 'typing…' : 'online'}</small></div>
+    <div className="ba">
+      <div className="ba-video">
+        <Clip name="before-after" label="A clinic worker with his head in his hands, then the same person smiling" onTime={t => setAfter(t > 3.1)} />
+        <span className={`ba-chip ${after ? 'is-after' : ''}`} aria-hidden="true">{after ? 'With Arvana' : 'Before Arvana'}</span>
       </div>
-      <div className="chat-log" aria-live="polite">
-        {CHAT.slice(0, shown).map((m, i) => {
-          const card = m.card && CARDS[m.card]
-          const Icon = card?.[0]
-          return (
-            <div key={i} className={`bubble bubble-${m.from}`}>
-              {m.text}
-              {card && Icon && <span className="bubble-card"><Icon size={18} /><span><b>{card[1]}</b><small>{card[2]}</small></span></span>}
-            </div>
-          )
-        })}
-        {typing && <div className="bubble bubble-agent bubble-typing" aria-label="Agent is typing"><i /><i /><i /></div>}
-      </div>
-      <div className="phone-foot">
-        <span>Sample conversation, not a real patient</span>
-        {shown >= CHAT.length && <button className="replay" onClick={() => { setShown(0); setRun(r => r + 1) }}>Replay</button>}
+      <div className="ba-lists">
+        <div className={after ? '' : 'is-on'}>
+          <h3>Before</h3>
+          <ul className="ticks ticks-plain">
+            <li>WhatsApp messages wait until someone is free</li>
+            <li>Appointments live in a notebook</li>
+            <li>Nobody knows which ad brought the enquiry</li>
+          </ul>
+        </div>
+        <div className={after ? 'is-on' : ''}>
+          <h3>With Arvana</h3>
+          <ul className="ticks">
+            <li>Every enquiry gets a reply in seconds</li>
+            <li>Bookings and reminders are in one schedule</li>
+            <li>You follow it all on a live dashboard</li>
+          </ul>
+        </div>
       </div>
     </div>
   )
@@ -85,9 +44,9 @@ export default function Home() {
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <p className="hero-kicker">For hair, dental and skin clinics</p>
-            <h1>Every enquiry answered. More patients in the chair.</h1>
+            <h1>Every enquiry answered. Every appointment on track.</h1>
             <p className="hero-lead">
-              Arvana gets your clinic found on Google and AI search, brings enquiries in with Instagram and Google ads, and answers every one on WhatsApp in seconds. Our AI agent books the appointment and makes sure the patient shows up.
+              One team for your clinic's website, SEO and GEO, Instagram and Google ads, WhatsApp AI automation and CRM. Patients get a reply in seconds, and you follow everything on a live dashboard.
             </p>
             <div className="form-actions">
               <DemoButton />
@@ -103,13 +62,14 @@ export default function Home() {
         </ol>
       </section>
 
-      <section className="section section-story">
+      <section className="section section-tint">
         <div className="wrap">
           <div className="section-head">
-            <h2>From missed enquiries to a full chair</h2>
-            <p>A 30-second animated story of one clinic's evening, before and after Arvana.</p>
+            <h2>The same clinic, a much calmer day</h2>
+            <p>What changes when every message gets an answer and every appointment is in one place.</p>
           </div>
-          <Suspense fallback={<div className="story-stage story-loading" />}><StoryScene /></Suspense>
+          <BeforeAfter />
+          <p className="muted sample-note">Illustration with stock footage. The person shown is a model, not an Arvana client.</p>
         </div>
       </section>
 
@@ -117,7 +77,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <h2>One funnel, run end to end</h2>
-            <p>Ads from one agency, a website from another, and a busy reception desk answering WhatsApp in between: that's where enquiries slip through. Arvana connects all four stages, so an ad click becomes a confirmed visit without anyone chasing it.</p>
+            <p>Ads from one agency, a website from another, and a busy reception desk answering WhatsApp in between: that's where enquiries slip through. Arvana connects all five stages, so an enquiry can become a booking without anyone chasing it.</p>
           </div>
           <ol className="bands">
             {SERVICES.map((s, i) => (
@@ -126,7 +86,7 @@ export default function Home() {
                   <span className="band-step">{i + 1}</span>
                   <span className="band-text">
                     <span className="band-title">{s.short}</span>
-                    <span className="band-name">{s.name}</span>
+                    <span className="band-name">{s.outcome}</span>
                     <span className="band-summary">{s.summary}</span>
                   </span>
                   <span className="band-more">Read the full explanation</span>
@@ -141,15 +101,15 @@ export default function Home() {
         <div className="wrap split">
           <div>
             <h2>Your clinic's WhatsApp, answered in seconds</h2>
-            <p>The agent answers exactly what the patient asks: one question, one clear reply. When the patient is ready, it books.</p>
+            <p>The agent understands English, Hindi and Tamil, typed or sent as a voice note. It answers exactly what the patient asks, and books when they're ready.</p>
             <ul className="ticks">
               <li>Shares free slots and books appointments</li>
               <li>Reschedules when the patient asks</li>
               <li>Sends your brochure, payment link or maps pin when asked</li>
               <li>Reminds patients before the visit</li>
               <li>Alerts the doctor about new bookings</li>
-              <li>Asks for a Google review after the visit</li>
-              <li>Follows up with patients who went quiet</li>
+              <li>Can share your Google review link after the visit, where the rules allow it</li>
+              <li>Follows up with patients who agreed to hear from you</li>
             </ul>
             <a className="text-link" href="/services/whatsapp-ai-agent/">How the WhatsApp agent works</a>
           </div>
@@ -158,6 +118,23 @@ export default function Home() {
       </section>
 
       <section className="section">
+        <div className="wrap split">
+          <Dashboard />
+          <div>
+            <h2>See your progress yourself, any time</h2>
+            <p>Every client gets a live dashboard. Log in to see what we've finished, what we're working on and how your numbers are moving.</p>
+            <ul className="ticks">
+              <li>Website, Google and AI visibility</li>
+              <li>Enquiries, reply time, bookings and visits</li>
+              <li>A clear task list for every month</li>
+            </ul>
+            <p>SEO and GEO need time: around 3 months is a fair point to look for progress. Nobody can honestly guarantee a Google ranking, so we show you the real numbers instead.</p>
+            <a className="text-link" href="/services/seo-geo-aeo/">How SEO and GEO work</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-tint">
         <div className="wrap">
           <div className="section-head">
             <h2>Built for three kinds of clinics</h2>
@@ -176,7 +153,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-tint">
+      <section className="section">
         <div className="wrap">
           <div className="section-head">
             <h2>How we start</h2>
@@ -187,7 +164,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-tint">
         <div className="wrap split split-top">
           <div>
             <h2>Questions clinics ask us</h2>

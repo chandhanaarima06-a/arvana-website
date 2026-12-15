@@ -22,7 +22,7 @@ jobs:
         run: npm run build
       - name: Check every page was built
         run: |
-          for p in index.html book-demo faq privacy-policy cookie-policy services/website-seo-ai-search services/meta-google-ads services/whatsapp-ai-agent services/crm-reminders-reviews; do
+          for p in index.html book-demo faq privacy-policy pricing-policy terms cookie-policy services/clinic-website services/seo-geo-aeo services/meta-google-ads services/whatsapp-ai-agent services/crm-reminders-reviews; do
             f="dist/${p%index.html}"; [ "$p" = index.html ] && f=dist/index.html || f="$f/index.html"
             test -s "$f" || { echo "Missing $f"; exit 1; }
           done

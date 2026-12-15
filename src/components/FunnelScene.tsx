@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 
-const LEVELS = [0.92, 0.66, 0.4, 0.14] // ring heights (0 = bottom, 1 = top) for the four funnel stages
+const LEVELS = [0.95, 0.74, 0.53, 0.32, 0.11] // ring heights (0 = bottom, 1 = top), one per entry in SERVICES
 const radius = (t: number) => 0.32 + 2.1 * t ** 1.7
 const height = (t: number) => -2.2 + 4.4 * t
 
@@ -111,7 +111,8 @@ export default function FunnelScene({ labels = [], stage }: Props) {
         const label = labelRefs.current[i]
         if (!label) return
         v.set(radius(lt), height(lt), 0).applyMatrix4(group.matrixWorld).project(camera)
-        label.style.left = `${((v.x + 1) / 2) * 100}%`
+        // 14px is the label's own CSS offset; the clamp keeps long names on small phones.
+        label.style.left = `${Math.min(((v.x + 1) / 2) * el.clientWidth, el.clientWidth - label.offsetWidth - 14 - 6)}px`
         label.style.top = `${((1 - v.y) / 2) * 100}%`
       })
     }

@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/services/website-seo-ai-search", "destination": "/services/clinic-website/", "permanent": false },
+    { "source": "/services/website-seo-ai-search/", "destination": "/services/clinic-website/", "permanent": false }
+  ]
+}

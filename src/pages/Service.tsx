@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 const FunnelScene = lazy(() => import('../components/FunnelScene'))
+import StageSample from '../components/Samples'
 import { DemoButton, WhatsAppIcon } from '../App'
 import { SERVICES, waLink, type Service } from '../site'
 
@@ -11,12 +12,12 @@ export default function ServicePage({ service: s }: { service: Service }) {
       <section className="hero hero-page">
         <div className="wrap hero-inner">
           <div className="hero-copy">
-            <p className="hero-kicker">Stage {s.stage + 1} of 4: {s.short}</p>
+            <p className="hero-kicker">Stage {s.stage + 1} of {SERVICES.length}: {s.short}</p>
             <h1>{s.title}</h1>
             <p className="hero-lead">{s.intro}</p>
             <div className="form-actions">
               <DemoButton />
-              <a className="btn btn-wa" href={waLink(`Hi Arvana, I'd like to know more about ${s.name} for my clinic.`)} target="_blank" rel="noopener"><WhatsAppIcon /> Ask on WhatsApp</a>
+              <a className="btn btn-wa" href={waLink(`Hi Arvana, I'd like to know more about ${s.short} for my clinic.`)} target="_blank" rel="noopener"><WhatsAppIcon /> Ask on WhatsApp</a>
             </div>
           </div>
           <div className="hero-visual hero-visual-sm">
@@ -25,9 +26,12 @@ export default function ServicePage({ service: s }: { service: Service }) {
         </div>
       </section>
 
+      <StageSample page={s.page} />
+
       <div className="wrap service-body">
         <nav className="service-toc" aria-label="On this page">
           <p>On this page</p>
+          <a href="#sample">Samples</a>
           {s.sections.map((sec, i) => <a key={sec.heading} href={`#s${i}`}>{sec.heading}</a>)}
           <a href="#summary">What you get</a>
         </nav>
@@ -54,8 +58,8 @@ export default function ServicePage({ service: s }: { service: Service }) {
             </div>
           </section>
           <nav className="stage-nav" aria-label="Other funnel stages">
-            {prev ? <a href={`/services/${prev.page}/`}><small>Previous stage</small>{prev.short}: {prev.name}</a> : <span />}
-            {next && <a href={`/services/${next.page}/`} className="stage-next"><small>Next stage</small>{next.short}: {next.name}</a>}
+            {prev ? <a href={`/services/${prev.page}/`}><small>Previous stage</small>{prev.short}</a> : <span />}
+            {next && <a href={`/services/${next.page}/`} className="stage-next"><small>Next stage</small>{next.short}</a>}
           </nav>
         </div>
       </div>

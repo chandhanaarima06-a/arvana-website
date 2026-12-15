@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { COOKIE_KEY } from '../App'
 import { CONTACT } from '../site'
 
-const UPDATED = '14 December 2026'
+const UPDATED = '15 December 2026'
 
 function Doc({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
   return (
@@ -140,6 +140,87 @@ export function CookiePolicy() {
 
       <h2>Contact</h2>
       <p>Questions? Email <Mail />. See also our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+    </Doc>
+  )
+}
+
+export function PricingPolicy() {
+  return (
+    <Doc title="Pricing Policy" intro="This page explains how we price our work, what is billed separately and how offers work. It's written for clinics. For patient treatment fees, ask your clinic.">
+      <h2>How you get a price</h2>
+      <p>We don't list prices on this website yet, because the cost depends on the services you choose and the size of your clinic. After a free demo we send you a written quote. Work starts only after you approve it in writing.</p>
+
+      <h2>What the quote includes</h2>
+      <ul>
+        <li>The services and work included, and what isn't included.</li>
+        <li>One-time setup fees and monthly fees, shown separately.</li>
+        <li>GST or other taxes, if they apply, shown separately.</li>
+        <li>Payment dates, the length of the agreement, and the notice, cancellation and refund terms.</li>
+      </ul>
+
+      <h2>Costs that are separate from our fee</h2>
+      <p>Some costs come from other companies and can change when they change their prices. Your quote names the ones that apply to you:</p>
+      <ul>
+        <li><b>Ad budget</b> for Meta and Google. You decide the amount.</li>
+        <li><b>WhatsApp message charges</b> set by Meta.</li>
+        <li><b>Domain, hosting, payment gateway</b> or other tools your project needs.</li>
+      </ul>
+
+      <h2>Offers</h2>
+      <p>If we run an offer, we'll state the price, what it includes, who can use it and the date it ends. Offers are for clinics buying our services. They're never discounts on medical or dental treatment, and they can't be exchanged for cash.</p>
+
+      <h2>No fee for referring patients</h2>
+      <p>You pay us for services such as website, marketing and software work. We don't charge a commission or referral fee for individual patients.</p>
+
+      <h2>Price changes</h2>
+      <p>If we change our prices, a quote you've already approved stays the same for the period written in it. We'll tell you in writing before any change to a continuing service.</p>
+
+      <h2>Results</h2>
+      <p>Our fees pay for the work described in your quote. They don't buy a guaranteed ranking, number of enquiries, bookings or income, because those also depend on things outside our control.</p>
+
+      <h2>Questions about a price or bill</h2>
+      <p>Email <Mail /> or WhatsApp {CONTACT.phoneDisplay}. If this page and your signed agreement say different things, your signed agreement applies.</p>
+    </Doc>
+  )
+}
+
+export function Terms() {
+  return (
+    <Doc title="Terms of Use" intro="These terms apply when you use this website. If you become a client, your written agreement with us covers the services themselves.">
+      <h2>About this website</h2>
+      <p>This website describes Arvana's services for clinics. It's general information, not medical, legal or financial advice. If you're a patient, please speak to your clinic about your health. In an emergency, call your local emergency number.</p>
+
+      <h2>No guaranteed results</h2>
+      <p>Timeframes such as "around 3 months" describe when it's reasonable to look for progress. They aren't promises. Search engines, AI assistants, ad platforms and patients make their own decisions.</p>
+
+      <h2>Samples and stock footage</h2>
+      <p>Sample websites, ads, chats, dashboards, names and numbers on this site are made up to show how our services work. They aren't client results. People in our videos and photos are models in stock footage. They aren't Arvana clients, patients or staff, and they don't endorse us.</p>
+
+      <h2>What clinics are responsible for</h2>
+      <ul>
+        <li>Checking and approving content, ads and automated replies before they're published, including that they follow the rules that apply to the clinic and its doctors.</li>
+        <li>Giving us accurate details about treatments, prices, timings and qualifications.</li>
+        <li>Having each patient's permission before sending them reminders or follow-ups, and respecting anyone who opts out.</li>
+        <li>All medical decisions and patient care.</li>
+      </ul>
+
+      <h2>AI automation</h2>
+      <p>The WhatsApp agent handles bookings and clinic information. It doesn't give medical advice, and it isn't an emergency service. AI can misunderstand a message, so clinics should keep a staff member available to take over.</p>
+
+      <h2>Other companies' services</h2>
+      <p>Google, Meta, WhatsApp, Instagram, ChatGPT, Gemini, Perplexity and other names belong to their owners. We aren't endorsed by them. Their own terms, prices and availability apply to their services.</p>
+
+      <h2>Using this site fairly</h2>
+      <p>Please don't misuse the site, send false details through the form, or try to disrupt it. Arvana's text, design and logo belong to Arvana, and you can't copy them for commercial use without our permission.</p>
+
+      <h2>Our responsibility</h2>
+      <p>We try to keep this site accurate and available, but we can't promise that it's always free of errors. As far as the law allows, we aren't responsible for losses that come from relying only on this website. Nothing here limits rights that the law doesn't allow us to limit.</p>
+
+      <h2>Law and changes</h2>
+      <p>These terms follow the laws of India. If we change them, we'll update this page and the date at the top.</p>
+
+      <h2>Contact</h2>
+      <p>Questions or complaints? Email <Mail /> or WhatsApp {CONTACT.phoneDisplay}. See also our <a href="/pricing-policy/">Pricing Policy</a> and <a href="/privacy-policy/">Privacy Policy</a>.</p>
     </Doc>
   )
 }

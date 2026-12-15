@@ -5,7 +5,7 @@ import { CONTACT, SERVICES, waLink } from './site'
 import Home from './pages/Home'
 import ServicePage from './pages/Service'
 import Faq from './pages/Faq'
-import { CookiePolicy, PrivacyPolicy } from './pages/Legal'
+import { CookiePolicy, PricingPolicy, PrivacyPolicy, Terms } from './pages/Legal'
 
 export const COOKIE_KEY = 'arvana-cookies'
 const DEMO_EVENT = 'arvana:demo'
@@ -75,11 +75,11 @@ function Footer() {
       <div className="wrap footer-grid">
         <div>
           <Logo />
-          <p>AI automation and marketing for hair, dental and skin clinics in India. From first enquiry to booked patient.</p>
+          <p>Websites, SEO and GEO, digital marketing, WhatsApp AI automation and CRM for hair, dental and skin clinics in India.</p>
         </div>
         <div>
           <h3>Services</h3>
-          {SERVICES.map(s => <a key={s.page} href={`/services/${s.page}/`}>{s.name}</a>)}
+          {SERVICES.map(s => <a key={s.page} href={`/services/${s.page}/`}>{s.short}</a>)}
         </div>
         <div>
           <h3>Contact</h3>
@@ -92,6 +92,8 @@ function Footer() {
           <h3>Help</h3>
           <a href="/faq/">FAQs</a>
           <a href="/book-demo/">Book a free demo</a>
+          <a href="/pricing-policy/">Pricing Policy</a>
+          <a href="/terms/">Terms of Use</a>
           <a href="/privacy-policy/">Privacy Policy</a>
           <a href="/cookie-policy/">Cookie Policy</a>
           <a href="/cookie-policy/#settings">Cookie settings</a>
@@ -110,7 +112,7 @@ function DemoModal({ page }: { page: string }) {
     const open = () => { setKey(k => k + 1); ref.current?.showModal(); sessionStorage.setItem('arvana-popup-seen', '1') }
     addEventListener(DEMO_EVENT, open)
     // Offer the demo once per visit, only after three minutes on the page. Not on legal pages or the demo page itself.
-    const quiet = ['privacy-policy', 'cookie-policy', 'book-demo'].includes(page)
+    const quiet = ['privacy-policy', 'cookie-policy', 'pricing-policy', 'terms', 'book-demo'].includes(page)
     const timer = quiet || sessionStorage.getItem('arvana-popup-seen') || sessionStorage.getItem('arvana-demo-sent')
       ? 0
       : setTimeout(() => { if (!document.querySelector('dialog[open]')) open() }, 3 * 60 * 1000)
@@ -174,6 +176,8 @@ export default function App({ page }: { page: string }) {
     page === 'faq' ? <Faq /> :
     page === 'privacy-policy' ? <PrivacyPolicy /> :
     page === 'cookie-policy' ? <CookiePolicy /> :
+    page === 'pricing-policy' ? <PricingPolicy /> :
+    page === 'terms' ? <Terms /> :
     <BookDemo />
   return (
     <>

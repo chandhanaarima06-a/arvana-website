@@ -12,7 +12,7 @@ function BeforeAfter() {
   return (
     <div className="ba">
       <div className="ba-video">
-        <Clip name="before-after" ratio="1 / 1" label="A clinic front desk. First, enquiries wait while the receptionist writes in a paper book. Then a laptop running the Arvana dashboard books or follows up each one, and the receptionist smiles behind it." onTime={t => setAfter(t > 7)} />
+        <Clip name="before-after" ratio="1 / 1" label="A clinic front desk. First, enquiries wait while the receptionist writes in a paper book. Then a laptop in a treatment room shows Arvana at work: SEO done, enquiries coming in, leads captured, automation on and the CRM up to date. It ends on the Arvana logo, with two masked clinicians making an OK sign behind it." onTime={t => setAfter(t > 7)} />
         <span className={`ba-chip ${after ? 'is-after' : ''}`} aria-hidden="true">{after ? 'With Arvana' : 'Before Arvana'}</span>
       </div>
       <div className="ba-lists">
@@ -65,11 +65,11 @@ export default function Home() {
       <section className="section section-tint">
         <div className="wrap">
           <div className="section-head">
-            <h2>Same front desk. No lead forgotten.</h2>
+            <h2>Same clinic. No lead forgotten.</h2>
             <p>How a clinic's leads and appointments look before and after Arvana.</p>
           </div>
           <BeforeAfter />
-          <p className="muted sample-note">Illustration with stock footage, a computer-made laptop and sample data. The people shown are models, not Arvana clients or patients.</p>
+          <p className="muted sample-note">Illustration with stock footage and photos, a computer-made laptop and sample data. The people shown are models, not Arvana clients or patients, and are not endorsing Arvana.</p>
         </div>
       </section>
 

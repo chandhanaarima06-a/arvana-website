@@ -12,7 +12,7 @@ function BeforeAfter() {
   return (
     <div className="ba">
       <div className="ba-video">
-        <Clip name="before-after" ratio="1 / 1" label="A clinic front desk. First, enquiries wait while the receptionist writes in a paper book. Then a laptop in a treatment room shows Arvana at work: SEO done, enquiries coming in, leads captured, automation on and the CRM up to date. It ends on the Arvana logo, with two masked clinicians making an OK sign behind it." onTime={t => setAfter(t > 7)} />
+        <Clip name="before-after" ratio="1 / 1" label="First, a worried clinic worker sits behind a laptop that shows SEO not done, enquiries waiting, leads going cold, everything done by hand and no CRM. Then a laptop in a treatment room shows Arvana at work: SEO done, enquiries coming in, leads captured, automation on and the CRM up to date. It ends on the Arvana logo, with two masked clinicians making an OK sign behind it." onTime={t => setAfter(t > 9.8)} />
         <span className={`ba-chip ${after ? 'is-after' : ''}`} aria-hidden="true">{after ? 'With Arvana' : 'Before Arvana'}</span>
       </div>
       <div className="ba-lists">

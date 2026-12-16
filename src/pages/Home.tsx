@@ -69,7 +69,7 @@ export default function Home() {
             <p>How a clinic's leads and appointments look before and after Arvana.</p>
           </div>
           <BeforeAfter />
-          <p className="muted sample-note">Illustration with stock footage and photos, a computer-made laptop and sample data. The people shown are models, not Arvana clients or patients, and are not endorsing Arvana.</p>
+          <p className="muted sample-note">Illustration with stock photos, a computer-made laptop and sample data. The people shown are models, not Arvana clients or patients, and are not endorsing Arvana.</p>
         </div>
       </section>
 

@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import ServicePage from './pages/Service'
 import Playbook from './pages/Playbook'
 import Faq from './pages/Faq'
+import About from './pages/About'
 import { CookiePolicy, PricingPolicy, PrivacyPolicy, Terms } from './pages/Legal'
 
 export const COOKIE_KEY = 'arvana-cookies'
@@ -96,6 +97,7 @@ function Footer() {
         </div>
         <div>
           <h3>Company</h3>
+          <a href="/about/">About us</a>
           <a href="/pricing-policy/">Pricing Policy</a>
           <a href="/pricing-policy/#refunds">Refund Policy</a>
           <a href="/terms/">Terms of Use</a>
@@ -190,6 +192,7 @@ export default function App({ page }: { page: string }) {
     service ? <ServicePage service={service} /> :
     clinic ? <Playbook clinic={clinic} /> :
     page === 'faq' ? <Faq /> :
+    page === 'about' ? <About /> :
     page === 'privacy-policy' ? <PrivacyPolicy /> :
     page === 'cookie-policy' ? <CookiePolicy /> :
     page === 'pricing-policy' ? <PricingPolicy /> :

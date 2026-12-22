@@ -2,7 +2,7 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './App'
-import { CLINICS, CONTACT, FAQS, SERVICES } from './site'
+import { CLINICS, CONTACT, FAQS, FOUNDERS, SERVICES } from './site'
 
 type Head = { url: string; title: string; description: string }
 
@@ -19,6 +19,7 @@ export function schema(page: string, { url, title, description }: Head) {
     '@graph': [
       service
         ? { '@type': 'Service', name, serviceType: service.short, description, url, provider: arvana, areaServed: { '@type': 'Country', name: 'India' } }
+        : page === 'about' ? { '@type': 'AboutPage', name, description, url, mainEntity: { ...arvana, founder: FOUNDERS.map(name => ({ '@type': 'Person', name })) } }
         : { '@type': 'WebPage', name, description, url, publisher: arvana },
       { '@type': 'BreadcrumbList', itemListElement: [['Arvana', `${CONTACT.site}/`], [name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
     ],
@@ -42,6 +43,7 @@ ${CLINICS.map(c => `- [${c.name}](${CONTACT.site}/playbooks/${c.page}/): ${c.bod
 
 ## More
 
+- [About Arvana](${CONTACT.site}/about/): founded by ${FOUNDERS.join(' and ')}
 - [Frequently asked questions](${CONTACT.site}/faq/)
 - [Pricing and refund policy](${CONTACT.site}/pricing-policy/)
 - [Book a free demo](${CONTACT.site}/book-demo/)

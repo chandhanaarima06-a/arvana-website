@@ -9,6 +9,8 @@ export const CONTACT = {
   site: 'https://www.arvanahq.com',
 }
 
+export const FOUNDERS = ['Venu Aravind', 'Chandhana Pushpa']
+
 export const waLink = (text = 'Hi Arvana, I run a clinic and would like a free demo.') =>
   `https://wa.me/${CONTACT.phoneIntl}?text=${encodeURIComponent(text)}`
 

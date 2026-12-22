@@ -111,7 +111,7 @@ function Footer() {
         <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
         <a href={CONTACT.instagram} target="_blank" rel="noopener">Instagram {CONTACT.instagramHandle}</a>
       </div>
-      <p className="wrap footer-base">© {new Date().getFullYear()} Arvana. All rights reserved.</p>
+      <p className="wrap footer-base" suppressHydrationWarning>© {new Date().getFullYear()} Arvana. All rights reserved.</p>
     </footer>
   )
 }
@@ -183,7 +183,7 @@ function BookDemo() {
 export default function App({ page }: { page: string }) {
   const service = SERVICES.find(s => s.page === page)
   const clinic = CLINICS.find(c => c.page === page)
-  // The page is drawn by React, so the browser can't find #section by itself on first load. Waiting for the font avoids landing a little off.
+  // The font moves the text a little after the browser has jumped to #section, so jump again once it is ready.
   useEffect(() => { if (location.hash) document.fonts.ready.then(() => document.getElementById(location.hash.slice(1))?.scrollIntoView()) }, [])
   const body =
     page === 'home' ? <Home /> :

@@ -1,5 +1,4 @@
-import { lazy, Suspense } from 'react'
-const FunnelScene = lazy(() => import('../components/FunnelScene'))
+import Funnel from '../components/Funnel'
 import StageSample from '../components/Samples'
 import { DemoButton, WhatsAppIcon } from '../App'
 import { SERVICES, waLink, type Service } from '../site'
@@ -21,7 +20,7 @@ export default function ServicePage({ service: s }: { service: Service }) {
             </div>
           </div>
           <div className="hero-visual hero-visual-sm">
-            <Suspense fallback={null}><FunnelScene labels={SERVICES.map(x => x.short)} stage={s.stage} /></Suspense>
+            <Funnel labels={SERVICES.map(x => x.short)} stage={s.stage} />
           </div>
         </div>
       </section>

@@ -19,6 +19,7 @@ Open http://localhost:5173.
 - **3D funnel:** `src/components/FunnelScene.tsx`
 - **Look and colours:** `src/styles.css` (colour variables at the top)
 - **Pages:** each page has its own `index.html` (home, `services/*`, `playbooks/*`, `faq`, `privacy-policy`, `cookie-policy`, `pricing-policy`, `terms`, `book-demo`). If you add a page, also add it to `vite.config.ts`, `public/sitemap.xml` and `.github/workflows/ci.yml`.
+- **Text for Google and AI tools:** `npm run build` also runs `scripts/prerender.mjs`. It writes each page's finished text, structured data and share picture (`public/share.png`) into its HTML file, and makes `/llms.txt` from `src/site.ts`. The build stops if a page has no text.
 
 ## Demo form emails
 The form posts to `https://formsubmit.co/ajax/arvanahq@gmail.com`. The **first** submission from the live site sends an activation email to arvanahq@gmail.com: open it and click **Activate**. Every later submission then arrives as an email.

@@ -1,5 +1,5 @@
-import { Suspense, lazy, useState } from 'react'
-const FunnelScene = lazy(() => import('../components/FunnelScene'))
+import { useState } from 'react'
+import Funnel from '../components/Funnel'
 import ChatDemo from '../components/ChatDemo'
 import Clip from '../components/Clip'
 import { Dashboard } from '../components/Samples'
@@ -54,7 +54,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-visual">
-            <Suspense fallback={null}><FunnelScene labels={SERVICES.map(s => s.short)} /></Suspense>
+            <Funnel labels={SERVICES.map(s => s.short)} />
           </div>
         </div>
         <ol className="wrap hero-path" aria-label="What we track for your clinic">
